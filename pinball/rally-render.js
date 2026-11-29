@@ -198,7 +198,13 @@ function draw(blend=1){
   polygon([[a,b],[c,d],[a+side*4,d]],s.flash?accent+'b6':'#263747',world.theme[4],1.4);
   line(s.w,'#101923',9);line(s.w,s.flash?'#fff0b1':accent,3.5);line([a+side*8,b+17,c-side*9,d-1],accent+'77',1);
  }
- for(const p of posts){fill(p.x,p.y,9,'#132031');fill(p.x,p.y,6,p.flash?'#fff5c5':world.theme[4]);ring(p.x,p.y,6,accent);fill(p.x-1.5,p.y-1.8,1.8,'#fcf2ce');}
+ for(const p of posts){
+  if(p.rebound){
+   if(p.flash)fill(p.x,p.y,17,p.c+'5b');
+   fill(p.x,p.y,11,'#0b1722');fill(p.x,p.y,8,p.flash?'#fff6d0':'#2a3c46');
+   ring(p.x,p.y,9,p.c,1.7);line([p.x-3,p.y,p.x+3,p.y],p.c,2.1);continue;
+  }
+  fill(p.x,p.y,9,'#132031');fill(p.x,p.y,6,p.flash?'#fff5c5':world.theme[4]);ring(p.x,p.y,6,accent);fill(p.x-1.5,p.y-1.8,1.8,'#fcf2ce');}
  for(const p of powerPosts)drawPower(p);
  for(const p of dex)art(p);
  type(multiplier+'×',172,445,accent,17);
@@ -212,7 +218,10 @@ function draw(blend=1){
  else if(ballSave>0)type('BALL SAVE',172,414,'#bbedf8',7);
  cabinetInserts();
  for(const f of fl){
-   const end=flipEnd(f), a=[f.x,f.y,...end];line(a,'#101d23',17);line(a,pressed[f.id].size?'#ffea90':world.theme[4],12);line(a,accent,3);fill(f.x,f.y,4,'#263640');ring(f.x,f.y,4,accent+'a0');
+   const end=flipEnd(f), a=[f.x,f.y,...end];
+   const feeding=liveBalls.find(b=>b.ride?.shot.returnFeed&&b.ride.time/b.ride.shot.duration>.73&&(b.ride.shot.out[0]>172)===(f.id==='right'));
+   if(feeding)line(a,feeding.ride.shot.c+'75',24);
+   line(a,'#101d23',17);line(a,pressed[f.id].size?'#ffea90':world.theme[4],12);line(a,accent,3);fill(f.x,f.y,4,'#263640');ring(f.x,f.y,4,accent+'a0');
  }
  for(const fx of impactRings){const f=fx.life/.32;ctx.globalAlpha=f*.6;ring(fx.x,fx.y,9+(1-f)*22,fx.c,1+3*f)}ctx.globalAlpha=1;
  for(const p of sparks){ctx.globalAlpha=Math.max(0,p.life/.36);fill(p.x,p.y,2.4,p.c)}ctx.globalAlpha=1;
