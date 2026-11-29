@@ -140,6 +140,7 @@ function changeWorld(id,force=false){
  try{localStorage.setItem('poke-kanto-table',world.id);best=Number(localStorage.getItem(bestKey()))||0;if(world.id==='grove')best=Math.max(best,Number(localStorage.getItem('poke-grove-best-v1'))||0)}catch{best=0}
  dex=world.team.map((name,i)=>{const [c,face,kind]=species[name];return {name,a:name.toUpperCase(),c,face,kind,x:world.map[i][0],y:world.map[i][1],r:i===0?23:21,flash:0}});
  posts=world.posts.map(([x,y])=>({x,y,r:8,c:world.theme[3],flash:0,post:true}));
+ posts.push({x:58,y:158,r:9,c:'#ffc16b',flash:0,post:true,rebound:1},{x:286,y:156,r:9,c:'#76e8ae',flash:0,post:true,rebound:-1});
  powerPosts=powerLayouts[world.id].map(([x,y],i)=>({x,y,r:10,c:['#ffb868','#8cf3e8','#f59bff'][i],flash:0,power:i}));
  score=0;balls=3;caught.clear();multiplier=1;sparks=[];impactRings=[];floats=[];laneLatch.clear();shotLatch.clear();powerLatch.clear();multiball=false;multiReady=false;mode='ready';paused=false;lockWorld(false);resetBall();
  tour={qual:new Set(),orbits:0,phase:badgeCount()===6?'final-ready':'qualify',todo:new Set(),time:0,limit:0,goal:0};skillWindow=0;leagueRows();missionView();
@@ -203,6 +204,10 @@ function bump(p){
  b.vx-=v*nx;b.vy-=v*ny;const kick=Math.max(300,Math.abs(v)*.94);b.vx+=kick*nx;b.vy+=kick*ny;
  if(p.flash>0)return;
  p.flash=.21; sparkle(p.x,p.y,p.c);tone(p.post?290:440+caught.size*35,.065);
+ if(p.rebound){
+  b.vx=p.rebound*Math.max(205,Math.abs(b.vx)*.77);
+  b.vy=Math.min(b.vy,245);award(180,p.x,p.y,p.c);return;
+ }
  if(p.post){award(75,p.x,p.y,'#f4eee0');return}
  if(p.power!==undefined){
   award(250,p.x,p.y,p.c);
