@@ -1,0 +1,20 @@
+.drive-feature{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px;margin:0 0 10px;padding:8px 13px;border:1px solid #ffc48a61;border-radius:10px;background:linear-gradient(123deg,#282840 22%,#5a344e 72%,#864737)}
+.drive-feature small,.drive-feature strong{display:block}
+.drive-feature small{color:#ffe0ba;font-size:9px;font-weight:850;letter-spacing:.1em}
+.drive-feature strong{font:900 25px/.95 Georgia,serif}
+.drive-feature b{background:#ffd498;color:#301f2c;padding:9px;border-radius:7px;font-size:13px}
+@media(max-width:610px) and (orientation:portrait){
+ .in-cabinet .top{display:none}
+ .in-cabinet main{padding:max(3px,env(safe-area-inset-top)) max(3px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(3px,env(safe-area-inset-left))}
+ .in-cabinet #game:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:7px}
+ .in-cabinet .game-top{display:contents}
+ .in-cabinet .back{grid-area:1/1;margin:0 0 3px 3px;padding-inline:8px;font-size:10px}
+ .in-cabinet .game-head{grid-area:1/2;pointer-events:none}
+ .in-cabinet .game-head h1{margin:0 73px 3px 0;font-size:clamp(17px,5.6vw,31px);line-height:1}
+ .in-cabinet .cabinet-pause{grid-area:1/2;justify-self:end;z-index:1;margin:0 3px 3px 0;padding-inline:6px;min-width:62px}
+ .in-cabinet #mount,.in-cabinet .challenge-jump{grid-column:1/-1}
+ .machine{border-radius:9px}
+ .canvas-wrap canvas{max-height:calc(100svh - 157px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ .arc-tools{gap:5px;padding:5px}
+ .arc-tools button{min-height:58px;font-size:16px}
+}
