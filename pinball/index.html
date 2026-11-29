@@ -3,13 +3,14 @@
 <style>
 :root{color-scheme:dark;font:600 16px system-ui,sans-serif;background:#0b1722;color:#f0f9e9;--gold:#ffe477}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#224134,#0b1722 66%);min-height:100svh}main{max-width:480px;margin:auto;padding:12px 12px max(10px,env(safe-area-inset-bottom));text-align:center}.tag{font-size:10px;letter-spacing:.2em;color:#b7dea5}h1{font-size:clamp(23px,6vw,34px);margin:1px 0 5px;font-weight:900;letter-spacing:-.04em}h1 span{color:var(--gold)}.hud{display:flex;justify-content:space-around;background:#142a29;border:1px solid #396350;border-radius:12px;padding:4px;margin:0 auto 6px;max-width:390px;font-variant-numeric:tabular-nums}.hud small{display:block;color:#c0d2b4;font-size:9px;text-transform:uppercase;letter-spacing:.12em}.hud strong{font-size:17px;color:var(--gold)}.table{position:relative;margin:auto;width:min(100%,390px,max(218px,calc((100svh - 213px)*.634)));aspect-ratio:360/568}.table canvas{display:block;width:100%;height:100%;touch-action:none;border:2px solid #557959;border-radius:20px;box-shadow:0 8px 34px #0009}.overlay{position:absolute;inset:29% 8% auto;padding:13px 10px;background:#102126f2;border:1px solid #8ca875;border-radius:16px;pointer-events:none}.overlay strong{display:block;font-size:22px;color:var(--gold)}.overlay small{color:#edf7dc}.controls{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:7px;max-width:390px;margin:8px auto 0}button{border:1px solid #557959;border-radius:11px;background:#223e39;color:#f5f9dd;font:800 13px system-ui;min-height:48px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}button:active,.held{background:#48745b}button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}#launch{background:#ffe477;color:#252315;border-color:#ffefad}#launch:active{background:#fff4bc}.hint{font-size:11px;color:#c1d4c4;margin:6px auto 0;max-width:390px}.hint span{color:#f5eca6}[hidden]{display:none!important}
 .worlds{max-width:390px;margin:0 auto 7px;display:flex;align-items:center;gap:5px;justify-content:space-between}.worlds label{font-size:10px;letter-spacing:.12em;color:#c0d2b4;white-space:nowrap}.worlds select{font:750 16px system-ui;flex:1;min-width:0;max-width:245px;border:1px solid #527963;background:#182d2c;color:#f6f8de;border-radius:8px;padding:5px 7px}.worlds select:disabled{opacity:.8}.worlds button{padding:0 10px;min-height:36px;font-size:16px}.table{width:min(100%,390px,max(187px,calc((100svh - 251px)*.634)))}.hint{line-height:1.27}.hint.detail{font-size:10px;color:#c1d5d0;margin-top:3px}.hint.detail b{color:#eddaa7}.hint.detail br{line-height:1.5}h1{margin-bottom:6px}.overbar{font-size:9px;letter-spacing:.13em;color:#c8d1ad;margin:3px 0;min-height:12px}
+.hud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:linear-gradient(#1b3039,#101f2a);box-shadow:0 1px 0 #6d8a9d50 inset,0 4px 12px #02081275;padding:5px 4px}.hud>div+div{border-left:1px solid #5e7f8455}.hud strong{font-size:clamp(12px,3.7vw,17px)}.table canvas{border-color:#8eacaa;box-shadow:0 0 0 4px #182630,0 0 0 6px #59716d,0 11px 34px #000b}.table{margin-top:11px;margin-bottom:5px}.controls button{box-shadow:inset 0 1px 0 #bdeed45c,0 3px 0 #060e15;font-size:12px}.hint{min-height:14px}.hint.detail{min-height:0}
 </style></head><body><main>
-<div class="tag">KANTO ARCADE · FAN GAME</div><h1><span>Pokémon</span> Pinball</h1>
+<div class="tag">KANTO ARCADE · MULTIBALL EDITION</div><h1><span>Pokémon</span> Pinball</h1>
 <div class="worlds"><button type="button" id="prev" aria-label="Previous table">‹</button><label for="world">TABLE</label><select id="world"></select><button type="button" id="next" aria-label="Next table">›</button><button type="button" id="sound" aria-pressed="false" aria-label="Turn sound on">♪</button></div>
-<div class="hud"><div><small>Score</small><strong id="score">0</strong></div><div><small>Best</small><strong id="best">0</strong></div><div><small>Balls left</small><strong id="balls">3</strong></div><div><small>Pokédex</small><strong id="dex">0/6</strong></div></div>
+<div class="hud"><div><small>Score</small><strong id="score">0</strong></div><div><small>Best</small><strong id="best">0</strong></div><div><small>Balls left</small><strong id="balls">3</strong></div><div><small>Pokédex</small><strong id="dex">0/6</strong></div><div><small>Bonus</small><strong id="bonus">1×</strong></div></div>
 <div class="table"><canvas id="game" width="720" height="1136" aria-label="Pokémon pinball playfield"></canvas><div class="overlay" id="overlay"><strong id="title">Ready, Trainer?</strong><small id="sub">Hit all six Pokémon to complete this table.</small></div></div>
 <div class="controls"><button id="left" aria-label="Left flipper">◀ LEFT</button><button id="launch">LAUNCH</button><button id="right" aria-label="Right flipper">RIGHT ▶</button></div>
-<p class="hint"><span id="status" role="status">Tap Launch to serve.</span></p><p class="hint detail"><b>SHOTS:</b> Green ramp · Orange orbit · Blue scoop<br>Complete all three shots or light P‑O‑K to raise the multiplier.</p>
+<p class="hint"><span id="status" role="status">Tap Launch to serve.</span></p><p class="hint detail"><b>MULTIBALL:</b> Light 3 power bumpers or complete 5 shots, then hit the blue scoop.</p>
 </main><script>
 'use strict';
 (()=>{
@@ -40,17 +41,38 @@ const species={
 const initialWalls=[[25,509,25,107],[25,107,48,54],[48,54,105,28],[105,28,247,28],[247,28,307,50],[307,50,340,91],[340,91,340,529],[310,116,310,512],[310,512,270,529],[25,509,112,533],[310,486,230,533]];
 const slings=[[43,407,91,454],[293,407,250,453]].map(w=>({w,flash:0}));
 const lanes=[{x:110,y:92,l:'P'},{x:174,y:92,l:'O'},{x:239,y:92,l:'K'}];
-let world, dex=[], posts=[], artboard, floats=[], laneLatch=new Set(), multiplier=1;
+let world, dex=[], posts=[], powerPosts=[], artboard, floats=[], laneLatch=new Set(), multiplier=1;
 let best=0;
 const shots=[
  {id:'L',c:'#7effb3',points:450,entry:[74,397],out:[135,110,-105,235],duration:1.12,
   paths:[[74,397,60,369,47,332,44,272],[44,272,37,207,36,142,51,108],[51,108,66,76,102,78,135,110]]},
  {id:'R',c:'#ffab71',points:500,entry:[271,395],out:[208,111,103,245],duration:1.17,
   paths:[[271,395,281,365,293,325,291,265],[291,265,293,205,306,139,286,107],[286,107,274,79,243,72,208,111]]},
+ {id:'X',c:'#ff86c6',points:850,entry:[113,402],out:[254,161,-125,250],duration:1.23,
+  paths:[[113,402,119,357,131,295,149,256],[149,256,179,192,223,145,254,161]]},
+ {id:'Y',c:'#c3a6ff',points:850,entry:[230,402],out:[91,160,119,251],duration:1.23,
+  paths:[[230,402,222,355,211,295,193,253],[193,253,167,196,123,145,91,160]]},
  {id:'C',c:'#86d8ff',points:650,entry:[171,479],out:[202,396,126,-423],duration:.77,
   paths:[[171,479,172,458,182,426,202,396]]}
 ];
-let routeRide=null,routeCooldown=0,shotLatch=new Set(),lastShot=null, repeatCooldown=0,sound=null,muted=true;
+const powerLayouts={grove:[[171,205],[66,257],[266,259]],cave:[[170,142],[104,222],[238,220]],coast:[[173,145],[78,208],[264,204]],volcano:[[177,190],[103,262],[221,294]],ruins:[[168,139],[89,223],[245,229]],sky:[[174,190],[69,269],[272,254]]};
+const powerLatch=new Set(),shotLatch=new Set();
+let liveBalls=[],multiReady=false,multiball=false,ballSave=0,sound=null,muted=true;
+const ballCount=()=>liveBalls.length;
+function makeBall(x,y,vx=0,vy=0,launching=false){return {x,y,vx,vy,launching,ride:null,routeCooldown:0,lastShot:null,repeatCooldown:0,stalled:0};}
+function markMultiReady(reason){
+ if(!multiReady&&!multiball){multiReady=true;pulse=1;status(reason+' · Scoop is lit for multiball!');tone(760,.2);return true}
+ return false;
+}
+function startMulti(){
+ if(multiball||!multiReady)return;
+ multiReady=false;multiball=true;powerLatch.clear();pulse=1.1;ballSave=0;
+ const a=makeBall(111,432,145,-595),b=makeBall(230,422,-162,-561);
+ a.routeCooldown=b.routeCooldown=.45;
+ liveBalls.push(a,b);
+ status('3-ball multiball! Ramp shots score jackpots.');tone(360,.32,'triangle');
+}
+
 function tone(hz=420,time=.09,type='sine'){
  if(muted||!sound)return;
  try{const t=sound.currentTime,osc=sound.createOscillator(),g=sound.createGain();osc.type=type;osc.frequency.setValueAtTime(hz,t);osc.frequency.exponentialRampToValueAtTime(hz*1.36,t+time);g.gain.setValueAtTime(.055,t);g.gain.exponentialRampToValueAtTime(.001,t+time);osc.connect(g);g.connect(sound.destination);osc.start(t);osc.stop(t+time+.015)}catch{}
@@ -68,6 +90,8 @@ function routeCurve(shot,at){
  return [u*u*u*p[0]+3*u*u*t*p[2]+3*u*t*t*p[4]+t*t*t*p[6],u*u*u*p[1]+3*u*u*t*p[3]+3*u*t*t*p[5]+t*t*t*p[7]];
 }
 function shotName(shot){
+ if(shot.id==='X')return 'Pink crossover';
+ if(shot.id==='Y')return 'Violet crossover';
  return shot.id==='C'?'Poké Ball scoop':shot.id==='L'?({grove:'Forest ramp',cave:'Crystal ramp',coast:'Tidal flume',volcano:'Lava ramp',ruins:'Spirit ramp',sky:'Cloud ramp'})[world.id]:({grove:'Canopy orbit',cave:'Moonstone orbit',coast:'Reef orbit',volcano:'Caldera orbit',ruins:'Phantom orbit',sky:'Summit orbit'})[world.id];
 }
 function addMultiplier(reason){
@@ -77,14 +101,14 @@ function addMultiplier(reason){
 }
 function beginRide(shot){
  const [x,y]=shot.entry;
- routeRide={shot,time:0,offset:Math.max(-75,Math.min(75,ball.vx*.16))};
- stalled=0;
+ ball.ride={shot,time:0,offset:Math.max(-75,Math.min(75,ball.vx*.16))};
+ ball.stalled=0;
  ball.x=x;ball.y=y;ball.vx=0;ball.vy=0;
- status(shotName(shot)+'!');
+ if(!multiball)status(shotName(shot)+'!');
  sparkle(x,y,shot.c);tone(520,.12);
 }
 function tickRide(){
- const r=routeRide,shot=r.shot;
+ const r=ball.ride,shot=r.shot;
  r.time+=dt;
  const t=Math.min(1,r.time/shot.duration),progress=shot.id==='C'?Math.max(0,(t-.28)/.72):t;
  const [x,y]=routeCurve(shot,progress);
@@ -92,20 +116,26 @@ function tickRide(){
  if(t<1)return;
  const [ex,ey,vx,vy]=shot.out;
  ball.x=ex;ball.y=ey;ball.vx=vx+r.offset+(Math.random()-.5)*116;ball.vy=vy+(Math.random()-.5)*90;
- routeRide=null;routeCooldown=.65;lastShot=shot.id;repeatCooldown=2.4;
- award(shot.points,...shot.entry,shot.c);tone(610,.12);
+ ball.ride=null;ball.routeCooldown=.60;ball.lastShot=shot.id;ball.repeatCooldown=2.4;
+ const jackpot=multiball&&shot.id!=='C';
+ const value=shot.points+(jackpot?1750:0);
+ const scoopLaunch=shot.id==='C'&&multiReady&&!multiball;
+ award(value,...shot.entry,shot.c);tone(jackpot?880:610,.12);
  const first=!shotLatch.has(shot.id);
  shotLatch.add(shot.id);
- if(shotLatch.size===3){shotLatch.clear();addMultiplier('Three-shot combo')}
- else status(shotName(shot)+' +'+(shot.points*multiplier)+(first?' · '+shotLatch.size+'/3 combo':''));
+ if(shotLatch.size===shots.length){
+  shotLatch.clear();addMultiplier('Five-shot combo');markMultiReady('Five-shot combo');
+ }else if(jackpot)status('Multiball jackpot! +'+(value*multiplier));
+ else if(!multiball)status(shotName(shot)+' +'+(value*multiplier)+(first?' · '+shotLatch.size+'/5 shots':''));
+ if(scoopLaunch)startMulti();
 }
 function checkShot(b){
- if(routeCooldown>0)return false;
+ if(b.routeCooldown>0)return false;
  for(const shot of shots){
-  if(shot.id===lastShot&&repeatCooldown>0)continue;
+  if(shot.id===b.lastShot&&b.repeatCooldown>0)continue;
   const [x,y]=shot.entry,dx=b.x-x,dy=b.y-y;
-  if(shot.id==='C'?dx*dx+dy*dy<13*13:
-     b.vy < -135 && Math.abs(dx)<17 && Math.abs(dy)<12){
+  if(shot.id==='C'?dx*dx+dy*dy<15*15:
+     b.vy < -125 && Math.abs(dx)<(shot.id==='X'||shot.id==='Y'?15:17) && Math.abs(dy)<12){
    beginRide(shot);return true;
   }
  }
@@ -113,13 +143,13 @@ function checkShot(b){
 }
 
 const bestKey=()=> 'poke-kanto-best-v2-'+world.id;
-let mode='ready',score=0,balls=3,caught=new Set(),ball, last=0,carry=0, launching=false, pulse=0;
-let sparks=[], frozen=false, stalled=0;
+let mode='ready',score=0,balls=3,caught=new Set(),ball, last=0,carry=0, pulse=0;
+let sparks=[], frozen=false;
 const pressed={left:new Set(),right:new Set()};const fl=[{x:112,y:532,side:1,q:.43,id:'left'},{x:230,y:532,side:-1,q:.43,id:'right'}];
-function hud(){$('score').textContent=score.toLocaleString();$('best').textContent=best.toLocaleString();$('balls').textContent=balls;$('dex').textContent=caught.size+'/'+dex.length;}
+function hud(){$('score').textContent=score.toLocaleString();$('best').textContent=best.toLocaleString();$('balls').textContent=balls;$('dex').textContent=caught.size+'/'+dex.length;$('bonus').textContent=multiplier+'×';}
 function status(text){$('status').textContent=text}
 function overlay(t,s){$('overlay').hidden=!t;$('title').textContent=t||'';$('sub').textContent=s||''}
-function resetBall(){ball={x:325,y:499,vx:0,vy:0};launching=false;stalled=0;routeRide=null;routeCooldown=0;lastShot=null;repeatCooldown=0;}
+function resetBall(){ball=makeBall(325,499);liveBalls=[];ballSave=0;}
 function point(n){score+=n;if(score>best){best=score;try{localStorage.setItem(bestKey(),String(best))}catch{}}hud()}
 const selector=$('world');
 for(const w of worlds)selector.add(new Option(w.name+'  ·  '+w.icon,w.id));
@@ -130,7 +160,8 @@ function changeWorld(id,force=false){
  try{localStorage.setItem('poke-kanto-table',world.id);best=Number(localStorage.getItem(bestKey()))||0;if(world.id==='grove')best=Math.max(best,Number(localStorage.getItem('poke-grove-best-v1'))||0)}catch{best=0}
  dex=world.team.map((name,i)=>{const [c,face,kind]=species[name];return {name,a:name.toUpperCase(),c,face,kind,x:world.map[i][0],y:world.map[i][1],r:i===0?23:21,flash:0}});
  posts=world.posts.map(([x,y])=>({x,y,r:8,c:world.theme[3],flash:0,post:true}));
- score=0;balls=3;caught.clear();multiplier=1;sparks=[];floats=[];laneLatch.clear();shotLatch.clear();mode='ready';resetBall();
+ powerPosts=powerLayouts[world.id].map(([x,y],i)=>({x,y,r:10,c:['#ffb868','#8cf3e8','#f59bff'][i],flash:0,power:i}));
+ score=0;balls=3;caught.clear();multiplier=1;sparks=[];floats=[];laneLatch.clear();shotLatch.clear();powerLatch.clear();multiball=false;multiReady=false;mode='ready';lockWorld(false);resetBall();
  bake();hud();$('launch').textContent='LAUNCH';overlay(world.name,'Catch six Pokémon and shoot the lit ramps.');status('Tap Launch to serve.');
 }
 selector.addEventListener('change',()=>changeWorld(selector.value));
@@ -139,7 +170,7 @@ function lockWorld(on){for(const id of ['world','prev','next'])$(id).disabled=on
 function launch(){
  if(mode==='play')return;
  if(mode==='over')changeWorld(world.id);
- resetBall(); ball.vy=-850; launching=true; mode='play'; lockWorld(true); $('launch').textContent='IN PLAY'; overlay(); status('Keep the ball in play!');
+ resetBall(); ball=makeBall(325,499,0,-850,true);liveBalls=[ball];ballSave=3.6;mode='play'; lockWorld(true); $('launch').textContent='IN PLAY'; overlay(); status('Keep the ball in play!');
 }
 function controls(side,key,down){const keys=pressed[side];if(down)keys.add(key);else keys.delete(key);$(side).classList.toggle('held',keys.size>0)}
 for(const side of ['left','right']){
@@ -177,6 +208,15 @@ function bump(p){
  if(p.flash>0)return;
  p.flash=.21; sparkle(p.x,p.y,p.c);tone(p.post?290:440+caught.size*35,.065);
  if(p.post){award(75,p.x,p.y,'#f4eee0');return}
+ if(p.power!==undefined){
+  award(250,p.x,p.y,p.c);
+  if(!multiball&&!multiReady){
+   powerLatch.add(p.power);
+   if(powerLatch.size===powerPosts.length)markMultiReady('Power bank complete');
+   else status('Power bumper '+powerLatch.size+'/3');
+  }
+  return;
+ }
  const fresh=!caught.has(p.name);
  if(fresh)caught.add(p.name);
  const value=fresh?750:150;
@@ -187,24 +227,39 @@ function bump(p){
 }
 function award(base,x,y,c){const value=base*multiplier;point(value);floats.push({x,y,life:.78,label:'+'+value,c})}
 function drain(){
- lockWorld(false);tone(155,.16,'triangle');
+ multiball=false;lockWorld(false);tone(155,.16,'triangle');
  balls--;hud();resetBall();if(balls===0){mode='over';$('launch').textContent='PLAY AGAIN';overlay('Game over',score.toLocaleString()+' points · '+caught.size+' Pokémon caught');status('Tap Play again for another round.')}
  else{mode='ready';$('launch').textContent='LAUNCH';overlay('Ball '+(4-balls),'Score and Pokédex carry over.');status('Tap Launch when ready.')}
 }
 function flipEnd(f){return [f.x+f.side*Math.cos(f.q)*47,f.y+Math.sin(f.q)*47]}
 function step(){
  for(const f of fl){const q=pressed[f.id].size?-.42:.43;f.rising=q<f.q-.025;f.q+=(q-f.q)*Math.min(1,dt*(q<0?31:19))}
- for(const p of [...dex,...posts,...slings])p.flash=Math.max(0,(p.flash||0)-dt);
+ for(const p of [...dex,...posts,...powerPosts,...slings])p.flash=Math.max(0,(p.flash||0)-dt);
  pulse=Math.max(0,pulse-dt);
  sparks=sparks.filter(p=>p.life>0);floats=floats.filter(p=>p.life>0);for(const p of floats){p.life-=dt;p.y-=37*dt}
  for(const p of sparks){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}
  if(mode!=='play')return;
- const b=ball;
- if(routeRide){tickRide();return}
- routeCooldown=Math.max(0,routeCooldown-dt);repeatCooldown=Math.max(0,repeatCooldown-dt);
- if(launching){
+ ballSave=Math.max(0,ballSave-dt);
+ for(const b of [...liveBalls]){
+  ball=b;
+  stepBall(b);
+  if(b.y>H+R||b.x<-R||b.x>W+R)liveBalls=liveBalls.filter(x=>x!==b);
+ }
+ if(!liveBalls.length){
+  if(ballSave>0){
+   ball=makeBall(325,499,0,-850,true);liveBalls=[ball];ballSave=0;status('Ball saved! Auto launch.');tone(470,.14);
+  }else drain();
+ }else{
+  ball=liveBalls[0];
+  if(multiball&&liveBalls.length===1){multiball=false;status('Multiball finished. Keep going!')}
+ }
+}
+function stepBall(b){
+ if(b.ride){tickRide();return}
+ b.routeCooldown=Math.max(0,b.routeCooldown-dt);b.repeatCooldown=Math.max(0,b.repeatCooldown-dt);
+ if(b.launching){
    b.y+=b.vy*dt;
-   if(b.y<=90){launching=false;b.x=320;b.y=90;b.vx=-535+(Math.random()-.5)*80;b.vy=-117+Math.random()*66}
+   if(b.y<=90){b.launching=false;b.x=320;b.y=90;b.vx=-535+(Math.random()-.5)*80;b.vy=-117+Math.random()*66}
    return;
  }
  b.vy+=795*dt;
@@ -214,6 +269,7 @@ function step(){
  if(checkShot(b))return;
  for(const w of initialWalls)segment(...w);
  for(const p of posts)bump(p);
+ for(const p of powerPosts)bump(p);
  for(const p of dex)bump(p);
  for(const s of slings){if(segment(...s.w)&&s.flash<=0){
    s.flash=.24;b.vx+=s.w[0]<W/2?185:-185;b.vy-=105;award(50,s.w[2],s.w[3],world.theme[3]);
@@ -224,15 +280,14 @@ function step(){
  }}
 
  for(const f of fl){const end=flipEnd(f);segment(f.x,f.y,...end,R+6,f.rising,f.side);}
- if(b.y>H+R||b.x<-R||b.x>W+R){drain();return}
  // When the ball comes to rest against a rail or pivot, nudge it clear.
- stalled=Math.hypot(b.vx,b.vy)<28?stalled+dt:0;
- if(stalled>.68){
+ b.stalled=Math.hypot(b.vx,b.vy)<28?b.stalled+dt:0;
+ if(b.stalled>.68){
   sparkle(b.x,b.y,world.theme[3]);
   const side=b.x<172?1:-1;
   if(b.y>470){b.x=side>0?142:201;b.y=481;}
   b.vx=side*130;b.vy=-155;
-  stalled=0;
+  b.stalled=0;
   status('Ball freed from the rail.');
  }
 }
@@ -255,7 +310,9 @@ function steel(shot){
  }
  ctx.save();ctx.translate(2,4);stroke('#070e1ccc',18);ctx.restore();
  stroke('#171927',18);stroke('#b9bcd1',13);stroke('#293143',10);
- stroke(shot.id==='L'?'#2d6259':'#6b482f',7);
+ const cross=shot.id==='X'||shot.id==='Y';
+ stroke(shot.id==='L'?'#2d6259':shot.id==='R'?'#6b482f':shot.id==='X'?'#7a456f':'#53467a',7);
+ if(cross){ctx.save();ctx.setLineDash([5,7]);stroke(c+'b0',3);ctx.restore();}
  ctx.save();ctx.translate(-2.25,0);stroke('#edf4f3ec',1.45);ctx.restore();
  ctx.save();ctx.translate(2.25,0);stroke(c+'ee',1.6);ctx.restore();
  for(const t of [.10,.18,.26,.34,.43,.52,.61,.70,.79,.88,.97]){
@@ -266,26 +323,28 @@ function steel(shot){
  const [x,y]=shot.out;ring(x,y,7,'#25394d',2);
 }
 function shotMarker(shot){
- const [x,y]=shot.entry,c=shot.c,lit=shotLatch.has(shot.id),active=routeRide?.shot===shot;
+ const [x,y]=shot.entry,c=shot.c,lit=shotLatch.has(shot.id),active=liveBalls.some(b=>b.ride?.shot===shot);
  if(shot.id==='C'){
-  const hue=active||lit?'#e9f8fc':c;
+  const hue=multiReady?'#fff09e':active||lit?'#e9f8fc':c;
+  if(multiReady){fill(x,y,23,'#ffe2753b');ring(x,y,20,'#fff18cb0',1.3);}
   fill(x,y,16,'#111b29');ring(x,y,15,hue,2);
   fill(x,y,11,'#070d19');ctx.beginPath();ctx.arc(x,y,11,Math.PI,7);ctx.strokeStyle='#2c5678';ctx.lineWidth=3;ctx.stroke();
   ringBolts(x,y,15);
-  type('SCOOP',x,y+29,lit?'#e1faff':c,8);
+  type(multiReady?'MULTIBALL':'SCOOP',x,y+28,multiReady?'#fff09e':lit?'#e1faff':c,8);
  }else{
-  const sl=shot.id==='L'?-1:1;
+  const cross=shot.id==='X'||shot.id==='Y';
+  const sl=shot.id==='L'||shot.id==='Y'?-1:1;
   const points=[[x-11,y+16],[x-10,y+4],[x-15,y+1],[x+sl*4,y-13],[x+14,y+4],[x+7,y+5],[x+6,y+16]];
   polygon(points,lit||active?c:'#12242e',c,1.6);
   type(shot.id,x,y+10,lit||active?'#132127':'#f0faee',9);
-  type(shot.id==='L'?'RAMP':'ORBIT',x,y+28,c,7);
+  type(cross?'CROSS':shot.id==='L'?'RAMP':'ORBIT',x,y+28,c,7);
  }
 }
 function ringBolts(x,y,r){for(let i=0;i<3;i++){const a=i*Math.PI/1.5+.4;fill(x+Math.cos(a)*r,y+Math.sin(a)*r,1.6,'#fff1bb')}}
 function cabinetInserts(){
- type('●',172,397,'#e9cda455',7);
+ 
  for(const [i,s] of shots.entries()){
-  const x=148+i*24,y=455,c=s.c,lit=shotLatch.has(s.id);
+  const x=128+i*22,y=455,c=s.c,lit=shotLatch.has(s.id);
   polygon([[x-9,y],[x-5,y-6],[x+5,y-6],[x+9,y],[x+5,y+6],[x-5,y+6]],lit?c:'#132733',c,1.2);
   type(s.id,x,y+2.5,lit?'#102332':c,7);
  }
@@ -351,14 +410,20 @@ function background(){
   ring(x,84,15,'#20344a',3);fill(x,84,12,'#182b3a');ring(x,84,12,color,1.3);
   portrait({x,y:84,c:color,face:x>100?'mouse':'bulb'});
  }
- for(const shot of shots)steel(shot);
+ for(const index of [0,1,3,2,4])steel(shots[index]);
  for(const x of [98,244]){
   polygon([[x-16,477],[x,462],[x+16,477],[x,495]],'#172231',rail);
   polygon([[x-8,477],[x,469],[x+8,477],[x,486]],null,accent+'99');
  }
  polygon([[127,430],[143,416],[200,416],[217,430],[200,456],[143,456]],'#152630ed',rail,1.5);
  type('BONUS MULTIPLIER',172,427,accent+'c0',7);
- type('●   ●   ●',172,558,accent+'67',8);
+ for(const side of [-1,1]){
+  const x=172+side*112;
+  polygon([[x-20,460],[x+12,450],[x+22,465],[x+10,493],[x-23,490]],'#131c29',accent+'89',1.3);
+  polygon([[x-17,462],[x+10,455],[x+18,466],[x+7,489],[x-19,487]],side<0?'#386371':'#694563',accent+'48');
+  for(let i=0;i<5;i++)line([x-16+i*5,485,x-2+i*4,463],'#e2d8ab83',1);
+ }
+ type('KANTO  ·  ARCADE',172,558,accent+'90',7);
 }
 function bake(){artboard=document.createElement('canvas');artboard.width=720;artboard.height=1136;background();artboard.getContext('2d').drawImage(cv,0,0)}
 function portrait(p){
@@ -403,6 +468,14 @@ function art(p){
  ctx.fillStyle='#101c29ed';ctx.beginPath();ctx.roundRect(x-w/2,y+r+5,w,13,4);ctx.fill();
  type(p.a,x,y+r+14,known?'#fff3ba':'#e8f3ef',8);
 }
+function drawPower(p){
+ const l=powerLatch.has(p.power)||multiReady;
+ fill(p.x+1,p.y+2,14,'#0a101bca');
+ if(p.flash>0)fill(p.x,p.y,18,p.c+'69');
+ for(let i=0;i<6;i++){const a=Math.PI*i/3;fill(p.x+Math.cos(a)*11,p.y+Math.sin(a)*11,2.5,l?'#fff7c9':p.c+'bb')}
+ fill(p.x,p.y,10,l?p.c:'#192537');ring(p.x,p.y,9,p.c,1.4);
+ polygon([[p.x+2,p.y-7],[p.x-4,p.y+1],[p.x,p.y+1],[p.x-2,p.y+7],[p.x+5,p.y-2],[p.x+1,p.y-2]],l?'#1a2231':p.c);
+}
 function draw(){
  const accent=world.theme[3];
  ctx.drawImage(artboard,0,0,W,H);
@@ -413,9 +486,12 @@ function draw(){
   line(s.w,'#101923',9);line(s.w,s.flash?'#fff0b1':accent,3.5);line([a+side*8,b+17,c-side*9,d-1],accent+'77',1);
  }
  for(const p of posts){fill(p.x,p.y,9,'#132031');fill(p.x,p.y,6,p.flash?'#fff5c5':world.theme[4]);ring(p.x,p.y,6,accent);fill(p.x-1.5,p.y-1.8,1.8,'#fcf2ce');}
+ for(const p of powerPosts)drawPower(p);
  for(const p of dex)art(p);
  type(multiplier+'×',172,445,accent,17);
  for(const shot of shots)shotMarker(shot);
+ if(multiball)type(ballCount()+' BALL MULTIBALL',172,414,'#fff0ae',8);
+ else if(ballSave>0)type('BALL SAVE',172,414,'#bbedf8',7);
  cabinetInserts();
  for(const f of fl){
    const end=flipEnd(f), a=[f.x,f.y,...end];line(a,'#101d23',17);line(a,pressed[f.id].size?'#ffea90':world.theme[4],12);line(a,accent,3);fill(f.x,f.y,4,'#263640');ring(f.x,f.y,4,accent+'a0');
@@ -423,14 +499,16 @@ function draw(){
  for(const p of sparks){ctx.globalAlpha=Math.max(0,p.life/.36);fill(p.x,p.y,2.4,p.c)}ctx.globalAlpha=1;
  for(const p of floats){ctx.globalAlpha=Math.min(1,Math.max(0,p.life*2));type(p.label,p.x,p.y-22,'#101a25',11);type(p.label,p.x,p.y-23,p.c,11)}ctx.globalAlpha=1;
  if(pulse){ctx.fillStyle='rgba(255,235,124,'+pulse*.14+')';ctx.fillRect(0,0,W,H)}
- if(ball&&mode!=='over'){
- const {x,y}=ball;
- if(routeRide&&routeRide.shot.id!=='C'){const t=routeRide.time/routeRide.shot.duration;for(let i=5;i>0;i--){const [tx,ty]=routeCurve(routeRide.shot,t-i*.016);fill(tx,ty,2+i*.5,routeRide.shot.c+'68')}}
- if(launching||Math.abs(ball.vy)>420)for(let i=4;i>0;i--){ctx.globalAlpha=(5-i)*.075;fill(x-ball.vx*i*.006,y-ball.vy*i*.006,R-i*.6,'#fff0a3')}ctx.globalAlpha=1;
- if(routeRide?.shot.id==='C'&&routeRide.time<.25)ctx.globalAlpha=.5;
+ if(mode!=='over')for(const b of liveBalls.length?liveBalls:[ball])drawBall(b);
+}
+function drawBall(b){
+ if(!b)return;
+ const {x,y,ride}=b;
+ if(ride&&ride.shot.id!=='C'){const t=ride.time/ride.shot.duration;for(let i=5;i>0;i--){const [tx,ty]=routeCurve(ride.shot,t-i*.016);fill(tx,ty,2+i*.5,ride.shot.c+'68')}}
+ if(b.launching||Math.abs(b.vy)>420)for(let i=4;i>0;i--){ctx.globalAlpha=(5-i)*.075;fill(x-b.vx*i*.006,y-b.vy*i*.006,R-i*.6,'#fff0a3')}ctx.globalAlpha=1;
+ if(ride?.shot.id==='C'&&ride.time<.25)ctx.globalAlpha=.5;
  fill(x+1,y+2,R+1,'#0d1524b0');fill(x,y,R+1,'#101b25');fill(x,y,R-1,'#fff5df');
- ctx.beginPath();ctx.arc(x,y,R-1,Math.PI,Math.PI*2);ctx.fillStyle='#fb665e';ctx.fill();line([x-5,y,x+5,y],'#242937',1.6);fill(x,y,2.3,'#1b2330');fill(x,y,1.25,'#fff5df');fill(x-2.5,y-3.5,1.15,'#fff9ed');ctx.globalAlpha=1;
- }
+ ctx.beginPath();ctx.arc(x,y,R-1,Math.PI,Math.PI*2);ctx.fillStyle=multiball?'#f4ba44':'#fb665e';ctx.fill();line([x-5,y,x+5,y],'#242937',1.6);fill(x,y,2.3,'#1b2330');fill(x,y,1.25,'#fff5df');fill(x-2.5,y-3.5,1.15,'#fff9ed');ctx.globalAlpha=1;
 }
 function frame(t){if(frozen){requestAnimationFrame(frame);return}if(last)carry+=Math.min(.045,(t-last)/1000);last=t;while(carry>=dt){step();carry-=dt}draw();requestAnimationFrame(frame)}
 updateSound();let start='grove';try{start=localStorage.getItem('poke-kanto-table')||start}catch{}changeWorld(start,true);requestAnimationFrame(frame);
