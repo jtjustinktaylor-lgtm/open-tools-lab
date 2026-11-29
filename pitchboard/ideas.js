@@ -634,5 +634,65 @@ globalThis.PITCH_IDEAS = [
   "Use it for two early departures and compare the number of roll-call calls.",
   "",
   "2026-11-22"
+ ],
+ [
+  "Small sellers",
+  "ReturnReady",
+  "Independent Shopify merchants",
+  "Give shoppers a return packing checklist tailored to the item and let the merchant see which returns still need a shipping label.",
+  "Subscription",
+  "Pilot with ten returns at one store and compare how many arrive missing an accessory or order reference.",
+  "",
+  "2026-11-29"
+ ],
+ [
+  "Creators & freelancers",
+  "RightsClock",
+  "Small marketing agencies that license creator content",
+  "Track where each video or photo can run and when the usage rights expire. Send one weekly list of assets to renew or take down.",
+  "Subscription",
+  "Load twenty active assets at one agency and see whether the first digest catches a renewal or takedown the team would have missed.",
+  "",
+  "2026-11-29"
+ ],
+ [
+  "Hospitality & travel",
+  "RoomBlock Release",
+  "Independent hotels that host weddings",
+  "Give the coordinator a link showing how many rooms remain unclaimed and when the hotel will release them. Guests book through the hotel’s existing link.",
+  "Per event",
+  "Try it on one wedding block and compare the number of room count requests with the previous booking.",
+  "",
+  "2026-11-29"
+ ],
+ [
+  "Neighbourhood & home",
+  "MoveMeter",
+  "Small property managers handling apartment turnovers",
+  "Give incoming and outgoing tenants separate links to submit meter photos and readings, then show the manager both sides in one handover record.",
+  "Per property",
+  "Use it in three turnovers and see how often the manager can reconcile the readings without chasing a photo.",
+  "",
+  "2026-11-29"
+ ],
+ [
+  "Activities & classes",
+  "CastConflict",
+  "Community theatre directors",
+  "Collect cast and crew blackout dates and flag rehearsal dates that conflict with the people needed for each scene.",
+  "Per production",
+  "Plan one production’s first three rehearsals and compare the number of date changes with the last production.",
+  "",
+  "2026-11-29"
+ ],
+ [
+  "Work & handoffs",
+  "DonorReceipt Queue",
+  "Small Canadian charities using multiple donation feeds",
+  "Match donations to donor details and flag duplicates or missing addresses before the treasurer prepares official receipts in their existing system.",
+  "Subscription",
+  "Use a redacted export of fifty donations and compare the flagged records with the treasurer’s manual review.",
+  "",
+  "2026-11-29"
  ]
 ];
