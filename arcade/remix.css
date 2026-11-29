@@ -1,0 +1,9 @@
+.remix-choice{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:9px auto;max-width:540px;width:100%;padding:9px 10px;background:#282236;border:1px solid #ceadff62;border-radius:9px;color:#f3e8fa}
+.remix-choice span{display:block}.remix-choice small{font-size:9px;letter-spacing:.08em;color:#e5baff}.remix-choice strong{font-size:15px}.remix-choice strong+span{font-size:11px;line-height:1.25}
+.remix-choice .pill{display:grid;place-items:center;min-height:44px;white-space:nowrap}
+.in-cabinet .remix-choice{grid-column:1/-1}
+@media(max-width:610px) and (orientation:portrait){
+ .in-cabinet .remix-choice:has(+ #mount){grid-row:3}
+ .in-cabinet #mount{grid-row:2}
+ .in-cabinet .remix-choice{width:calc(100% - 10px)}
+}
