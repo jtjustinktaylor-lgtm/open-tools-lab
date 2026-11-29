@@ -1,0 +1,31 @@
+.table canvas{display:block}
+@media(max-width:610px) and (orientation:portrait){
+ main{padding:max(3px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left))}
+ .cabinet-header{display:flex;align-items:center;gap:5px;max-width:390px;margin:auto;text-align:left;min-height:44px}
+ .cabinet-header .tag{display:block;flex:none;padding:0;background:#162630}
+ .cabinet-header .tag a{min-height:42px;line-height:1;padding:0 7px;margin:0}
+ .cabinet-header h1{font-size:clamp(17px,5.6vw,28px);line-height:1;margin:0;white-space:nowrap}
+ .league-tag,.worlds label:not([for]),.worlds label[for="world"]{display:none}
+ .worlds{margin:0 auto 3px;gap:4px}
+ .worlds button{min-height:42px;min-width:40px}
+ .worlds select{margin:0;min-height:42px;font-size:16px}
+ .hud{margin:0 auto 3px;padding:2px}
+ .hud small{font-size:8px;letter-spacing:0;white-space:nowrap}
+ .hud strong{line-height:1;min-height:0}
+ .mission{padding:3px 5px;gap:2px 5px;min-height:0}
+ .mission strong{font-size:10px;line-height:1.15}
+ .mission span:first-child,.mission span:nth-child(2){font-size:8px}
+ .mission .mission-meter{height:4px}
+ .table{width:min(100%,390px,max(154px,calc((100svh - 212px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.634)));margin:3px auto}
+ .controls{gap:4px;margin:0 auto}
+ .controls button{min-height:54px;font-size:clamp(11px,4vw,15px)}
+ .controls #launch{font-size:clamp(10px,3.5vw,13px)}
+ .workshop{margin-top:4px}
+}
+.cabinet-options{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 7px;color:#ffe39a;font-size:11px;text-decoration:none}
+.worlds{margin-top:7px}
+#table-picker{scroll-margin-top:10px}
+@media(max-width:610px) and (orientation:portrait){
+ .cabinet-options{margin-left:auto;min-width:44px;white-space:nowrap}
+ .table{width:min(100%,390px,max(154px,calc((100svh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.634)))}
+}
