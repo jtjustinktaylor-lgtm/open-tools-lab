@@ -13,12 +13,12 @@ function racer({active,pts,boom,end,ui}){
   {name:'LAKE SHORE',sky:'#214762',haze:'#a8ded2',hill:'#457b83',grass:'#355a58',field:'#2b4e51',phase:4.1}
  ];
  const paint=['#df5855','#6ba7b5','#f0b965','#b187ce'],lane=i=>[-.68,0,.68][i],runLength=2900,view=640;
- let x=0,vx=0,aim=null,z=0,speed=110,turbo=68,lives=3,course=0,distance=0,next=460,grace=0,heat=0,combo=0,passed=0,traffic=[],note='',noteTime=0,tilt=0;
+ let x=0,vx=0,aim=null,z=0,speed=110,turbo=68,lives=3,course=0,distance=0,next=115,spawned=0,grace=0,heat=0,combo=0,passed=0,traffic=[],note='',noteTime=0,tilt=0;
  let runBest=Number(ui.read('racer:best-combo',0))||0;
  const curve=(d,r)=>Math.sin(d/340+r.phase)*.68+Math.sin(d/695+r.phase)*.32;
  const announce=(message,seconds=1.45)=>{note=message;noteTime=seconds};
  function spawn(){
-  const i=Math.floor(Math.random()*3),pickup=passed%6===5&&traffic.length%2===0;
+  const i=spawned++===0?(Math.random()<.5?0:2):Math.floor(Math.random()*3),pickup=passed%6===5&&traffic.length%2===0;
   traffic.push({u:lane(i),at:z+view,velocity:pickup?0:35+Math.random()*28,tint:paint[(passed+traffic.length)%4],pickup,live:true});
  }
  function car(c,cx,cy,k,color,angle=0){
