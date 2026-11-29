@@ -162,5 +162,5 @@ function invaderGame({active,pts,boom,end,ui,stars}){
    if(invulnerable===0||Math.floor(clock*14)%2){c.fillStyle='#ffe1a3';c.beginPath();c.moveTo(ship,296);c.lineTo(ship-14,319);c.lineTo(ship,314);c.lineTo(ship+14,319);c.closePath();c.fill();dot(c,ship,307,3,'#72c9e5')}
   }};
 }
-window.arcadia=Object.fromEntries(['snake','breakout','invaders'].map(id=>[id,(el,ui)=>cabinet(el,ui,id)]));
+window.arcadia=Object.fromEntries(['snake','breakout','invaders','racer','deer','platform'].map(id=>[id,(el,ui)=>cabinet(el,ui,id)]));
 })();
