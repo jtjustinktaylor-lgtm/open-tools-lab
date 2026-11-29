@@ -5,23 +5,25 @@
 .worlds{max-width:390px;margin:0 auto 7px;display:flex;align-items:center;gap:5px;justify-content:space-between}.worlds label{font-size:10px;letter-spacing:.12em;color:#c0d2b4;white-space:nowrap}.worlds select{font:750 16px system-ui;flex:1;min-width:0;max-width:245px;border:1px solid #527963;background:#182d2c;color:#f6f8de;border-radius:8px;padding:5px 7px}.worlds select:disabled{opacity:.8}.worlds button{padding:0 10px;min-height:36px;font-size:16px}.table{width:min(100%,390px,max(187px,calc((100svh - 251px)*.634)))}.hint{line-height:1.27}.hint.detail{font-size:10px;color:#c1d5d0;margin-top:3px}.hint.detail b{color:#eddaa7}.hint.detail br{line-height:1.5}h1{margin-bottom:6px}.overbar{font-size:9px;letter-spacing:.13em;color:#c8d1ad;margin:3px 0;min-height:12px}
 .hud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:linear-gradient(#1b3039,#101f2a);box-shadow:0 1px 0 #6d8a9d50 inset,0 4px 12px #02081275;padding:5px 4px}.hud>div+div{border-left:1px solid #5e7f8455}.hud strong{font-size:clamp(12px,3.7vw,17px)}.table canvas{border-color:#8eacaa;box-shadow:0 0 0 4px #182630,0 0 0 6px #59716d,0 11px 34px #000b}.table{margin-top:11px;margin-bottom:5px}.controls button{box-shadow:inset 0 1px 0 #bdeed45c,0 3px 0 #060e15;font-size:12px}.hint{min-height:14px}.hint.detail{min-height:0}
 .table{width:min(100%,390px,max(154px,calc((100svh - 302px)*.634)))}.mission{--mission-accent:#8ae8ff;max-width:390px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;gap:2px 6px;padding:5px 10px 6px;border-radius:9px;border:1px solid #5c889073;background:linear-gradient(110deg,#142731,#0b1a25);min-height:44px}.mission[data-live="true"]{--mission-accent:#ffe477;border-color:#ffe47780}.mission span:first-child{font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:var(--mission-accent)}#mission-clock{font-size:10px;color:var(--mission-accent);font-variant-numeric:tabular-nums}#mission-goal{font-size:11px;font-weight:750;color:#eff8f5;grid-column:1/-1}.mission-meter{grid-column:1/-1;display:block;height:2px;background:#5372875c}.mission-meter i{display:block;height:100%;background:var(--mission-accent);width:0;transition:width .2s linear}@media(prefers-reduced-motion:reduce){.mission-meter i{transition:none}}#league-guide{max-width:390px;margin:12px auto 5px;text-align:left;background:#11242c;border:1px solid #446973;border-radius:11px;padding:0 11px}#league-guide summary{font-size:12px;cursor:pointer;padding:12px 0}#league-guide summary strong{float:right;color:#ffe39a}.guide-body{color:#bfcfd0;font-size:12px;line-height:1.45;padding:0 0 9px}.league-row{display:block;width:100%;text-align:left;padding:8px 10px;margin:5px 0;min-height:44px;touch-action:manipulation}.league-row:disabled{opacity:.65;cursor:default}.league-row small{display:block;font-size:10px;font-weight:600;color:#d3e5df}
+.tag{display:inline-block;letter-spacing:.18em;padding:3px 9px;border:1px solid #a3d2e74f;border-radius:5px;background:#101923;color:#f0f5d7;box-shadow:0 0 14px var(--aura,#365746);font-weight:900}h1{color:#fff9ed;text-shadow:0 2px 0 #0c1522,0 4px 18px var(--aura,#365746)}h1 span{color:var(--marquee,#ffe477)}body{background:radial-gradient(ellipse at 50% 26%,var(--aura,#365746),#0b1320 69%)}.table canvas{border-color:var(--marquee,#c4d7a9);box-shadow:0 0 0 4px #122030,0 0 0 6px var(--aura,#365746),0 14px 36px #000b}.controls button:not(#launch){background:linear-gradient(#283947,#132232);border-color:#657980}.controls button.held{background:linear-gradient(var(--aura,#365746),#214746);color:#fff}.hint.detail{line-height:1.45}
 </style></head><body><main>
-<div class="tag">KANTO ARCADE · INDIGO LEAGUE</div><h1><span>Pokémon</span> Pinball</h1>
+<div class="tag">INDIGO LEAGUE  /  ARCADE FEVER</div><h1><span>Pokémon</span> Pinball</h1>
 <div class="worlds"><button type="button" id="prev" aria-label="Previous table">‹</button><label for="world">TABLE</label><select id="world"></select><button type="button" id="next" aria-label="Next table">›</button><button type="button" id="sound" aria-pressed="false" aria-label="Turn sound on">♪</button></div>
 <div class="hud"><div><small>Score</small><strong id="score">0</strong></div><div><small>Best</small><strong id="best">0</strong></div><div><small>Balls left</small><strong id="balls">3</strong></div><div><small>Pokédex</small><strong id="dex">0/6</strong></div><div><small>Bonus</small><strong id="bonus">1×</strong></div></div>
 <div class="mission" aria-label="Current league mission"><span id="mission-label"></span><span id="mission-clock"></span><strong id="mission-goal"></strong><span class="mission-meter" aria-hidden="true"><i id="mission-fill"></i></span></div>
 <div class="table"><canvas id="game" width="720" height="1136" aria-label="Pokémon pinball playfield"></canvas><div class="overlay" id="overlay"><strong id="title">Ready, Trainer?</strong><small id="sub">Hit all six Pokémon to complete this table.</small></div></div>
 <div class="controls"><button id="left" aria-label="Left flipper">◀ LEFT</button><button id="launch">LAUNCH</button><button id="right" aria-label="Right flipper">RIGHT ▶</button></div>
-<p class="hint"><span id="status" role="status">Tap Launch to serve.</span></p><p class="hint detail"><b>MULTIBALL:</b> Light 3 power bumpers or complete 5 shots, then hit the blue scoop.</p>
+<p class="hint"><span id="status" role="status">Tap Launch to serve.</span></p><p class="hint detail"><b>FEVER:</b> Chain 3 different ramp or orbit shots to double points. <b>MULTIBALL:</b> Light 3 power bumpers or finish all 5 shots, then hit the blue scoop.</p>
 <details id="league-guide"><summary><span>League journal</span><strong id="badge-total">0 / 6 badges</strong></summary><div class="guide-body">
 <p>Finish each table’s qualifier, shoot the blue scoop, then make the flashing shots before time runs out. Win all six badges to light the Champion Final at any table. Badges and your Pokédex save on this device.</p>
 <div id="league-list"></div>
 </div></details>
-</main><script>
+</main><script src="fever-art.js"></script><script>
 'use strict';
 (()=>{
 const $=id=>document.getElementById(id), cv=$('game'), ctx=cv.getContext('2d'), W=360,H=568,R=7, dt=1/240;
 ctx.scale(2,2);
+const {renderScene,arcadeLamps,arcadeDisplay}=window.pokeFeverArt({ctx,W,H,fill,line,polygon,ring,type});
 const worlds=[
  {id:'grove',name:'Viridian Forest',sub:'01 / VERDANT TRAIL',icon:'❋',theme:['#325846','#152f28','#111e24','#b5e385','#50795e'],style:'forest',
   team:['Pikachu','Bulbasaur','Caterpie','Oddish','Pidgey','Butterfree'],map:[[174,130],[94,193],[249,193],[111,285],[230,294],[173,365]],posts:[[54,290],[279,346]]},
@@ -86,6 +88,21 @@ try{
 }catch{}
 const badgeCount=()=>Object.keys(journal.badges).length;
 let tour, displayKey='', skillWindow=0;
+let comboWindow=0, fever=0, headline=null, sceneTime=0;
+const combo=new Set();
+function resetStreak(){combo.clear();comboWindow=0;fever=0;headline=null}
+function callout(text,sub,color,life=2.4){headline={text,sub,color,life};pulse=Math.max(pulse,.55)}
+function trackCombo(id){
+ if(id==='C'||fever>0)return;
+ if(combo.has(id))return;
+ combo.add(id);comboWindow=9;
+ if(combo.size===3){
+  combo.clear();comboWindow=0;fever=12;callout('FEVER MODE','DOUBLE POINTS  /  12 SECONDS','#ffe378',3.1);
+  sparkle(145,435,'#ffca6a');sparkle(199,435,'#ff7bac');fanfare();
+ }else if(combo.size===2){
+  callout('2-SHOT CHAIN','HIT A DIFFERENT RAMP OR ORBIT','#96fff3',1.5);tone(710,.14,'triangle');
+ }
+}
 const setRoute=(event,id)=>event==='route'?id!=='C':event==='cross'?['X','Y'].includes(id):event===id;
 function saveLeague(){try{localStorage.setItem(leagueKey,JSON.stringify(journal))}catch{}}
 function leagueRows(){
@@ -140,6 +157,7 @@ function startTrial(final){
   multiball=true;
  }
  status(final?'4-ball Champion Final! Hit the flashing arrows.':'Trial started! Hit the flashing arrows.');
+ callout(final?'CHAMPION FINAL':spec.name.toUpperCase(),final?'4 BALLS  /  4 FLASHING SHOTS':'SHOOT THE FLASHING ARROWS',final?'#ffe380':'#a8f8fa');
  fanfare();missionView();
 }
 function missionShot(id){
@@ -148,12 +166,13 @@ function missionShot(id){
  if((tour.phase!=='trial'&&tour.phase!=='final')||!tour.todo.delete(id))return;
  if(tour.todo.size){missionView();return}
  const final=tour.phase==='final';
- if(final){journal.wins++;point(100000);tour.phase='earned';status('Indigo Champion! Super Jackpot +100,000');}
+ if(final){journal.wins++;point(100000);tour.phase='earned';status('Indigo Champion! Super Jackpot +100,000');callout('INDIGO CHAMPION','SUPER JACKPOT  +100,000','#ffe27e',3.5);}
  else{
   const fresh=!journal.badges[world.id];journal.badges[world.id]=true;point(fresh?18000:9000);
   tour.phase=badgeCount()===6&&journal.wins===0?'final-ready':'earned';
   status(tour.phase==='final-ready'?'Six badges earned! Shoot the scoop for the Champion Final.':(fresh?'Badge earned! +18,000':'Trial completed again! +9,000'));
  }
+ if(!final)callout('BADGE EARNED',missions[world.id].name.toUpperCase(),'#bdffc6');
  saveLeague();leagueRows();fanfare();pulse=1.2;missionView();
 }
 function closeTrial(){
@@ -173,7 +192,7 @@ function startMulti(){
  const a=makeBall(111,432,145,-595),b=makeBall(230,422,-162,-561);
  a.routeCooldown=b.routeCooldown=.45;
  liveBalls.push(a,b);
- status('3-ball multiball! Ramp shots score jackpots.');tone(360,.32,'triangle');
+ status('3-ball multiball! Ramp shots score jackpots.');callout('MULTIBALL','3 BALLS  /  RAMPS PAY JACKPOTS','#83fff3');tone(360,.32,'triangle');
 }
 
 function tone(hz=420,time=.09,type='sine'){
@@ -223,14 +242,15 @@ function tickRide(){
  const jackpot=multiball&&shot.id!=='C';
  const value=shot.points+(jackpot?1750:0);
  const scoopLaunch=shot.id==='C'&&multiReady&&!multiball;
- award(value,...shot.entry,shot.c);tone(jackpot?880:610,.12);
+ const earned=award(value,...shot.entry,shot.c);tone(jackpot?880:610,.12);
  const first=!shotLatch.has(shot.id);
  shotLatch.add(shot.id);
  if(shotLatch.size===shots.length){
   shotLatch.clear();addMultiplier('Five-shot combo');markMultiReady('Five-shot combo');
- }else if(jackpot)status('Multiball jackpot! +'+(value*multiplier));
- else if(!multiball)status(shotName(shot)+' +'+(value*multiplier)+(first?' · '+shotLatch.size+'/5 shots':''));
+ }else if(jackpot)status('Multiball jackpot! +'+earned);
+ else if(!multiball)status(shotName(shot)+' +'+earned+(first?' · '+shotLatch.size+'/5 shots':''));
  if(scoopLaunch)startMulti();
+ trackCombo(shot.id);
  missionShot(shot.id);
 }
 function checkShot(b){
@@ -261,6 +281,8 @@ function changeWorld(id,force=false){
  if(mode==='play'&&!force)return;
  world=worlds.find(w=>w.id===id)||worlds[0];
  selector.value=world.id;
+ document.body.style.setProperty('--aura',world.theme[1]);document.body.style.setProperty('--marquee',world.theme[3]);
+ resetStreak();sceneTime=0;
  try{localStorage.setItem('poke-kanto-table',world.id);best=Number(localStorage.getItem(bestKey()))||0;if(world.id==='grove')best=Math.max(best,Number(localStorage.getItem('poke-grove-best-v1'))||0)}catch{best=0}
  dex=world.team.map((name,i)=>{const [c,face,kind]=species[name];return {name,a:name.toUpperCase(),c,face,kind,x:world.map[i][0],y:world.map[i][1],r:i===0?23:21,flash:0}});
  posts=world.posts.map(([x,y])=>({x,y,r:8,c:world.theme[3],flash:0,post:true}));
@@ -339,14 +361,14 @@ function bump(p){
   missionEvent('catch',p.name);
  }
  const value=fresh?750:150;
- award(value,p.x,p.y,p.c);
- status(fresh?p.name+' caught! +'+(value*multiplier):p.name+' bumper! +'+(value*multiplier));
+ const earned=award(value,p.x,p.y,p.c);
+ status(p.name+(fresh?' caught! +':' bumper! +')+earned);
  if(fresh&&caught.size===dex.length){point(5000);pulse=1.25;status('Table Pokédex complete! +5,000');}
 
 }
-function award(base,x,y,c){const value=base*multiplier;point(value);floats.push({x,y,life:.78,label:'+'+value,c})}
+function award(base,x,y,c){const value=base*multiplier*(fever>0?2:1);point(value);floats.push({x,y,life:.78,label:'+'+value,c});return value}
 function drain(){
- const retry=closeTrial();multiball=false;lockWorld(false);tone(155,.16,'triangle');
+ const retry=closeTrial();resetStreak();multiball=false;lockWorld(false);tone(155,.16,'triangle');
  balls--;hud();resetBall();if(balls===0){mode='over';$('launch').textContent='PLAY AGAIN';overlay('Game over',score.toLocaleString()+' points · '+caught.size+' Pokémon caught');status('Tap Play again for another round.')}
  else{mode='ready';$('launch').textContent='LAUNCH';overlay('Ball '+(4-balls),'Score and Pokédex carry over.');status(retry?'Shoot the scoop to retry the trial.':'Tap Launch when ready.')}
 }
@@ -354,10 +376,13 @@ function flipEnd(f){return [f.x+f.side*Math.cos(f.q)*47,f.y+Math.sin(f.q)*47]}
 function step(){
  for(const f of fl){const q=pressed[f.id].size?-.42:.43;f.rising=q<f.q-.025;f.q+=(q-f.q)*Math.min(1,dt*(q<0?31:19))}
  for(const p of [...dex,...posts,...powerPosts,...slings])p.flash=Math.max(0,(p.flash||0)-dt);
- pulse=Math.max(0,pulse-dt);
+ pulse=Math.max(0,pulse-dt);sceneTime+=dt;
+ if(headline){headline.life-=dt;if(headline.life<=0)headline=null;}
  sparks=sparks.filter(p=>p.life>0);floats=floats.filter(p=>p.life>0);for(const p of floats){p.life-=dt;p.y-=37*dt}
  for(const p of sparks){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}
  if(mode!=='play'||paused)return;
+ if(comboWindow>0){comboWindow=Math.max(0,comboWindow-dt);if(comboWindow===0)combo.clear()}
+ fever=Math.max(0,fever-dt);
  ballSave=Math.max(0,ballSave-dt);skillWindow=Math.max(0,skillWindow-dt);
  if(tour.phase==='trial'||tour.phase==='final'){
   tour.time-=dt;if(tour.time<=0){closeTrial();status('Time ran out. Shoot the scoop to retry.')}
@@ -399,7 +424,7 @@ function stepBall(b){
  }}
  for(const lane of lanes){if(!laneLatch.has(lane.l)&&Math.hypot(b.x-lane.x,b.y-lane.y)<13){
   laneLatch.add(lane.l);award(100,lane.x,lane.y,world.theme[3]);
-  if(skillWindow>0){skillWindow=0;award(1500,lane.x,lane.y,'#fff3ad');status('Skill shot! +'+(1500*multiplier));tone(720,.18)}
+  if(skillWindow>0){skillWindow=0;const earned=award(1500,lane.x,lane.y,'#fff3ad');status('Skill shot! +'+earned);callout('SKILL SHOT','+'+earned.toLocaleString()+' POINTS','#fff2ae',1.5);tone(720,.18)}
   if(laneLatch.size===3){laneLatch.clear();addMultiplier('P‑O‑K bank');missionEvent('lanes','bank');}
  }}
 
@@ -482,36 +507,7 @@ function background(){
  const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,light);bg.addColorStop(.55,mid);bg.addColorStop(1,dark);
  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
  ctx.save();ctx.beginPath();ctx.moveTo(28,516);ctx.lineTo(28,107);ctx.lineTo(51,55);ctx.lineTo(106,29);ctx.lineTo(246,29);ctx.lineTo(305,53);ctx.lineTo(308,498);ctx.lineTo(234,554);ctx.lineTo(104,554);ctx.closePath();ctx.clip();
- const pattern=world.style;
- for(let y=94;y<=510;y+=29)for(let x=30;x<311;x+=29){
-  const v=Math.sin((x+16)*(y+7))*.5+.5, px=x+v*22,py=y+(1-v)*23;
-  if(pattern==='forest'){
-   const sh=5+v*12;
-   ctx.save();ctx.translate(px,py);ctx.rotate(v*4);
-   ctx.fillStyle=v>.52?'#a0e08930':'#17382b92';ctx.beginPath();ctx.ellipse(0,0,sh,3+v*3,0,0,7);ctx.fill();
-   line([-sh,0,sh,0],'#b8f5ae3e',.7);ctx.restore();
-  }else if(pattern==='cave'){
-   const h=5+v*13;
-   polygon([[px-h*.2,py+h*.55],[px-h*.4,py-h*.3],[px,py-h],[px+h*.45,py-h*.3],[px+h*.3,py+h*.45]],v>.72?'#d8baf64e':'#c0a5ee22','#e3ccff34');
-   line([px,py-h,px,py+h*.5],'#e5c6fa4d',.7);
-  }else if(pattern==='water'){
-   ctx.strokeStyle='#a3faed40';ctx.lineWidth=.9;ctx.beginPath();ctx.arc(px,py,4+v*11,Math.PI*.14,Math.PI*.86);ctx.stroke();
-   if(v>.82){fill(px-4,py-4,1.6,'#ccffff70');fill(px+2,py-8,1,'#ccffff70')}
-  }else if(pattern==='lava'){
-   const k=4+v*13;
-   polygon([[px-k,py+k*.5],[px-k*.5,py-k*.7],[px+k*.55,py-k*.65],[px+k,py+k*.25],[px+k*.1,py+k*.75]],'#2c232b78','#ff9c623f');
-   line([px-k,py+k*.5,px+k*.1,py+k*.75],'#ffad7182',.8);
-  }else if(pattern==='ruins'){
-   ctx.strokeStyle='#e6bce534';ctx.lineWidth=.8;ctx.strokeRect(px-8,py-6,15,12);line([px-5,py+3,px+3,py-3],'#dab9e14f',.8);
-   if(v>.83)ring(px,py,4,'#eab7ed5a');
-  }else{
-   fill(px,py,.8+v*1.4,'#d4deff7a');
-   if(v>.72){line([px-4,py,px+4,py],'#adcfff66',.8);line([px,py-4,px,py+4],'#adcfff66',.8)}
-  }
- }
- ctx.globalAlpha=.25;
- for(let i=0;i<6;i++){ctx.strokeStyle=i%2?rail:accent;ctx.lineWidth=i%2?1:1.7;ctx.beginPath();ctx.ellipse(172,259,49+i*16,67+i*29,pattern==='water'?.5:-.18,0,Math.PI*2);ctx.stroke()}
- ctx.globalAlpha=1;
+ renderScene(world);
  ctx.restore();
  for(const x of [17,347]){
   ctx.fillStyle='#0b1725';ctx.fillRect(x-4,83,8,436);
@@ -533,9 +529,10 @@ function background(){
  polygon([[86,50],[100,41],[245,41],[257,50],[248,71],[96,71]],null,rail);
  type(world.sub,172,51,accent,7);type(world.name.toUpperCase(),172,66,'#fcf5df',13);
  type(world.icon,65,68,accent,12);type(world.icon,281,68,accent,12);
- for(const [x,color] of [[54,'#83c9a4'],[290,'#f7cc65']]){
+ for(const [x,name] of [[54,world.team[0]],[290,world.team[5]]]){
+  const [color,face]=species[name];
   ring(x,84,15,'#20344a',3);fill(x,84,12,'#182b3a');ring(x,84,12,color,1.3);
-  portrait({x,y:84,c:color,face:x>100?'mouse':'bulb'});
+  portrait({x,y:84,c:color,face});
  }
  for(const index of [0,1,3,2,4])steel(shots[index]);
  for(const x of [98,244]){
@@ -605,7 +602,7 @@ function drawPower(p){
 }
 function draw(){
  const accent=world.theme[3];
- ctx.drawImage(artboard,0,0,W,H);
+ ctx.drawImage(artboard,0,0,W,H);arcadeLamps(world,sceneTime,fever,liveBalls,routeCurve);
  for(const lane of lanes){const lit=laneLatch.has(lane.l);fill(lane.x,lane.y,9,'#152334');ring(lane.x,lane.y,9,lit?'#fff2b7':accent+'96',1.4);
  if(lit)fill(lane.x,lane.y,6,accent+'b5');type(lane.l,lane.x,lane.y+3,lit?'#242b38':'#f3ecd4',8);}
  for(const s of slings){const side=s.w[0]<W/2?1:-1;const [a,b,c,d]=s.w;
@@ -617,7 +614,9 @@ function draw(){
  for(const p of dex)art(p);
  type(multiplier+'×',172,445,accent,17);
  for(const shot of shots)shotMarker(shot);
- if(tour.phase==='final')type('CHAMPION FINAL',172,414,'#fff0ae',8);
+ if(fever>0)type('FEVER  ×2   ·   '+Math.ceil(fever)+'s',172,414,'#fff09d',8.5);
+ else if(combo.size===2)type('CHAIN 2/3   ·   '+Math.ceil(comboWindow)+'s',172,414,'#a4fff1',8);
+ else if(tour.phase==='final')type('CHAMPION FINAL',172,414,'#fff0ae',8);
  else if(multiball)type(ballCount()+' BALL MULTIBALL',172,414,'#fff0ae',8);
  else if(skillWindow>0)type('SKILL SHOT: TOP LANES',172,414,'#bbedf8',7);
  else if(ballSave>0)type('BALL SAVE',172,414,'#bbedf8',7);
@@ -628,6 +627,7 @@ function draw(){
  for(const p of sparks){ctx.globalAlpha=Math.max(0,p.life/.36);fill(p.x,p.y,2.4,p.c)}ctx.globalAlpha=1;
  for(const p of floats){ctx.globalAlpha=Math.min(1,Math.max(0,p.life*2));type(p.label,p.x,p.y-22,'#101a25',11);type(p.label,p.x,p.y-23,p.c,11)}ctx.globalAlpha=1;
  if(pulse){ctx.fillStyle='rgba(255,235,124,'+pulse*.14+')';ctx.fillRect(0,0,W,H)}
+ if(mode==='play')arcadeDisplay(headline);
  if(mode!=='over')for(const b of liveBalls.length?liveBalls:[ball])drawBall(b);
 }
 function drawBall(b){
