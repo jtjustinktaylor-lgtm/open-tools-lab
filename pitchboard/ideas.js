@@ -694,5 +694,65 @@ globalThis.PITCH_IDEAS = [
   "Use a redacted export of fifty donations and compare the flagged records with the treasurer’s manual review.",
   "",
   "2026-11-29"
+ ],
+ [
+  "Work & handoffs",
+  "ExtraWork Proof",
+  "Owners of 3–20 person plumbing and mechanical shops",
+  "When a customer asks for work outside the quote, dictate it and add a photo. Get a named approval by link, then give the office an approved extras list to invoice.",
+  "Subscription",
+  "Pilot on ten real extras with three shops. Compare the share approved and invoiced with their last ten extras; ask two shops to pay $99 CAD for the next month.",
+  "",
+  "2026-12-06"
+ ],
+ [
+  "Small sellers",
+  "FreightClaim Kit",
+  "Independent furniture retailers receiving pallet shipments",
+  "Give receiving staff a checklist for damaged deliveries and turn photos, the delivery receipt and the purchase order into one claim packet with a deadline.",
+  "Subscription",
+  "Use it on five damaged deliveries at one retailer. Track time to submit, missing evidence and whether the retailer will pay $49 CAD monthly.",
+  "",
+  "2026-12-06"
+ ],
+ [
+  "Hospitality & travel",
+  "LinenCount",
+  "Independent hotels using a commercial laundry service",
+  "Have staff photograph each pickup and delivery count sheet and log shortages against the next laundry invoice.",
+  "Per location",
+  "Track one property for two weeks; see whether the log backs a real invoice correction and offer $39 CAD per month if it does.",
+  "",
+  "2026-12-06"
+ ],
+ [
+  "Events & markets",
+  "PowerPlot",
+  "Weekend market organizers renting booths with power",
+  "Collect each vendor’s equipment and power requirements, flag missing declarations and export a booth-by-booth list for the venue electrician to review.",
+  "Per event",
+  "Pilot at a thirty-vendor market; count setup-day booth moves caused by missing power requests and ask the organizer to pay $35 CAD for the next event.",
+  "",
+  "2026-12-06"
+ ],
+ [
+  "Creators & freelancers",
+  "KillFee Desk",
+  "Independent video producers and small production studios",
+  "Keep client-approved shoot dates, deposits and cancellation terms on one page. When a date changes, show the producer what to confirm before sending an existing invoice.",
+  "Subscription",
+  "Compare five reschedules against signed agreements; see whether the tool catches a charge the producer missed and test $25 CAD per month.",
+  "",
+  "2026-12-06"
+ ],
+ [
+  "Neighbourhood & home",
+  "Rebate Binder",
+  "Small HVAC installers handling homeowner rebate paperwork",
+  "Create one checklist and upload link for the installer and homeowner to gather model numbers, invoices and photos before submission.",
+  "Per project",
+  "Run five applications under one current program; measure files complete on the first office review and test $15 CAD per completed packet.",
+  "",
+  "2026-12-06"
  ]
 ];
