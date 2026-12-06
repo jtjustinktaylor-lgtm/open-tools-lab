@@ -1,0 +1,155 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#122725"><title>ExtraWork Proof</title>
+<style>
+:root{color-scheme:light;--ink:#142923;--muted:#50645a;--line:#ccd8cd;--paper:#f2f5ed;--green:#dcf27a;--dark:#122725}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}header{background:var(--dark);color:white;padding:17px max(18px,calc((100% - 900px)/2));display:flex;align-items:center;justify-content:space-between;gap:10px}header b{white-space:nowrap;letter-spacing:-.03em}header b::before{content:"✓";display:inline-grid;place-items:center;width:27px;height:27px;margin-right:8px;background:var(--green);color:var(--ink);border-radius:8px}.tag{font:700 11px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#c1d3cb;text-align:right}main{width:min(900px,100% - 32px);margin:25px auto 70px}.hero{background:var(--dark);color:#fff;padding:clamp(22px,5vw,40px);border-radius:20px;background-image:radial-gradient(ellipse at top right,#315046,transparent 70%)}.hero p{color:#d0ded6;max-width:52ch;margin-bottom:0}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.hero .eyebrow{color:var(--green)}h1{font-size:clamp(30px,6vw,52px);letter-spacing:-.06em;line-height:1.04;margin:8px 0}h2{font-size:25px;letter-spacing:-.04em;margin:0 0 12px}h3{margin:0;font-size:19px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;margin-top:16px}.bar,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar{justify-content:space-between;margin-top:16px}button{border:1px solid var(--line);border-radius:9px;min-height:44px;background:white;color:var(--ink);font:700 14px system-ui;padding:9px 14px;cursor:pointer}button.primary,button[aria-pressed=true]{background:var(--green);border-color:#afc84c}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #528073;outline-offset:2px}label{display:block;font-weight:650;margin:12px 0 5px}input,textarea{width:100%;background:#fff;border:1px solid #9caf9f;border-radius:8px;padding:10px;font:16px system-ui;color:var(--ink);min-height:44px}textarea{resize:vertical;min-height:103px}.field-cols,.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.summary{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}.metric{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.metric strong{display:block;overflow-wrap:anywhere;font-size:clamp(16px,3vw,25px)}.muted,small{color:var(--muted)}.notice{padding:11px 14px;background:#e7eddb;border-radius:10px;margin:12px 0}.error{color:#8b2923;font-weight:650}.proof{white-space:pre-wrap;overflow-wrap:anywhere}.amount{font-weight:800;font-size:25px}.entry-top{display:flex;justify-content:space-between;align-items:start;gap:12px;overflow-wrap:anywhere}.badge{border-radius:30px;padding:4px 9px;background:#ecf1e4;font-size:12px;text-transform:capitalize;white-space:nowrap}.badge.approved{background:#e2f59d}.badge.declined{background:#fae1dc}.photo{width:min(100%,560px);max-height:360px;object-fit:contain;display:block;margin:12px 0;border-radius:10px;background:#e9efe4}.compact{max-width:630px;margin-inline:auto}.card form button[type=submit]{margin-top:14px}.sharefield{margin-top:10px}.invoiceform{margin-top:10px;max-width:440px}a{color:#225e45}@media(max-width:480px){.field-cols{grid-template-columns:1fr;gap:0}.card{padding:15px}.bar{align-items:stretch}.metric{padding:8px}.metric small{font-size:11px}}
+</style></head><body><header><b>ExtraWork Proof</b><span class="tag" id="mode">WORK ORDER APPROVALS</span></header><main id="app"><p>Loading…</p></main>
+<script>
+'use strict';
+const root=document.querySelector('#app'), demo=location.protocol==='file:' || location.hostname.endsWith('.github.io') || new URLSearchParams(location.search).has('demo');
+const storage='extrawork-proof-demo-v1', sample=()=>[{id:'sample1',token:'sample1',job:'WO-241 · Bakery fit-out',site:'Sample customer',work:'Replace the damaged shutoff found behind the mop sink. Supply and install one new valve and test for leaks.',cents:28500,photo:'',status:'approved',created:new Date().toISOString(),decided:new Date().toISOString(),signer:'Sample customer'}];
+let demoRows;
+function rows(){
+ if(demoRows)return demoRows;
+ try{demoRows=JSON.parse(localStorage.getItem(storage))||sample()}catch{demoRows=sample()}
+ return demoRows;
+}
+function persist(){try{localStorage.setItem(storage,JSON.stringify(demoRows));return true}catch{return false}}
+function id(){return Array.from(crypto.getRandomValues(new Uint8Array(24)),n=>n.toString(16).padStart(2,'0')).join('')}
+const date=v=>v?new Date(v).toLocaleString('en-CA'):'';
+const cad=v=>new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'}).format(v/100);
+const e=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};
+function btn(t,fn,primary){const b=e('button',t,primary?'primary':'');b.type='button';if(fn)b.onclick=fn;return b}
+function field(form,label,key,opts={}){const l=e('label',label);l.htmlFor=key;const input=e(opts.type==='textarea'?'textarea':'input');input.id=key; input.name=key;
+ if(opts.type&&opts.type!=='textarea')input.type=opts.type;
+ if(opts.required)input.required=true;
+ if(opts.max)input.maxLength=opts.max;
+ if(opts.placeholder)input.placeholder=opts.placeholder;
+ form.append(l,input);return input}
+function formMessage(form){const box=e('p','','error');box.setAttribute('role','alert');form.append(box);return box}
+function submit(form,label,action){const b=btn(label,null,true),msg=formMessage(form);b.type='submit';form.append(b);
+ form.onsubmit=async ev=>{ev.preventDefault();if(b.disabled)return;b.disabled=true;msg.textContent='';
+ try{await action()}catch(err){msg.textContent=err.message}finally{b.disabled=false}};return b}
+function block(title){const div=e('section',undefined,'card');if(title)div.append(e('h2',title));return div}
+function base(){return location.href.split('#')[0]}
+function link(token){return base()+'#review='+token}
+async function api(path,data){
+ if(demo){
+  if(path==='/session')return {signedIn:true};
+  if(path==='/extras'&&!data)return [...rows()];
+  if(path==='/extras'){
+   const token=id(),row={...data,id:token,token,status:'pending',created:new Date().toISOString()};rows().unshift(row);
+   if(!persist()){rows().shift();throw Error('This browser could not save the extra. Try a smaller photo or open the demo in your browser.')}
+   return row;
+  }
+  const review=path.startsWith('/review/'), r=rows().find(x=>x.token===path.split('/')[2]);
+  if(!r)throw Error('Request not found in this browser. Demo links only work in the browser where they were made.');
+  if(!data)return r;
+  const old={...r};
+  if(review&&r.status==='pending')Object.assign(r,{status:data.decision,signer:data.signer,decided:new Date().toISOString()});
+  else if(!review&&r.status==='approved')Object.assign(r,{status:'invoiced',invoice:data.invoice,invoiced:new Date().toISOString()});
+  else throw Error('This request has already been updated. Refresh and try again.');
+  if(!persist()){for(const key of Object.keys(r)){if(!(key in old))delete r[key]}Object.assign(r,old);throw Error('Your browser could not save the change.')}
+  return r;
+ }
+ const resp=await fetch('/api'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{cache:'no-store'});
+ const payload=await resp.json();if(!resp.ok)throw Error(typeof payload==='string'?payload:'Request failed.');return payload;
+}
+function demoNotice(){return e('p','Demo: sample data and requests stay in this browser. Try both sides here. Use sample details only.','notice')}
+function shell(title,sub){root.className='';root.replaceChildren();const hero=e('section',undefined,'hero');hero.append(e('div','Field → Customer → Office','eyebrow'),e('h1',title),e('p',sub));root.append(hero);if(demo) root.append(demoNotice())}
+function signIn(){shell('Get paid for the extras.','Record work outside the quote, get a named customer decision, and hand approved work to the office.');
+ const card=block('Shop sign-in'),f=e('form'),pass=field(f,'Shop password','password',{type:'password',required:true});pass.autocomplete='current-password';
+ submit(f,'Sign in',async()=>{await api('/login',{password:pass.value});await route()});card.append(f);root.append(card)}
+let tab='new';
+function newForm(){const card=block('Record extra work'),f=e('form'),cols=e('div',undefined,'field-cols');f.append(cols);
+ const job=field(cols,'Job name or number','job',{max:100,required:true,placeholder:'WO-241'}),site=field(cols,'Customer or site','site',{max:160,required:true,placeholder:'Bakery fit-out'});
+ const work=field(f,'What changed?','work',{type:'textarea',max:1400,required:true,placeholder:'Describe the added work, materials and reason.'});
+ f.append(e('small','Use the microphone on your iPhone keyboard to dictate the scope.'));
+ const price=field(f,'Total to approve (CAD)','price',{max:12,required:true,placeholder:'285.00'});price.inputMode='decimal';
+ const photo=field(f,'Job photo (optional)','photo',{type:'file'});photo.accept='image/*';
+ submit(f,'Create approval link',async()=>{
+  const v=price.value.trim().replace(',','.');
+  if(!/^\d{1,6}(\.\d{1,2})?$/.test(v)||Number(v)<=0)throw Error('Enter a CAD amount such as 285.00.');
+  if(!job.value.trim()||!site.value.trim()||!work.value.trim())throw Error('Fill in the job, customer or site, and added work.');
+  const result=await api('/extras',{job:job.value.trim(),site:site.value.trim(),work:work.value.trim(),cents:Math.round(Number(v)*100),photo:photo.files[0]?await jpeg(photo.files[0]):''});
+  card.replaceChildren(e('h2','Approval link ready'),e('p',demo?'Open the customer view here to try an approval.':'Copy or share the link with the customer. Their decision will appear in the office queue.'));card.append(share(result.token));card.scrollIntoView({block:'nearest'});
+ });card.append(f);return card}
+async function jpeg(file){
+ const url=URL.createObjectURL(file);
+ try{
+  const image=new Image();image.src=url;await image.decode();
+  const n=Math.min(1,960/Math.max(image.width,image.height)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(image.width*n));c.height=Math.max(1,Math.round(image.height*n));
+  const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(image,0,0,c.width,c.height);
+  for(const q of [.76,.55,.36]){const d=c.toDataURL('image/jpeg',q);if(d.length<=580000)return d}
+ }catch{}finally{URL.revokeObjectURL(url)}
+ throw Error('That photo could not be resized. Try a JPEG or a smaller image.');
+}
+function share(token){
+ const box=e('div',undefined,'sharefield'), a=e('div',undefined,'actions'), status=e('small');status.setAttribute('role','status');
+ const text=e('input');text.readOnly=true;text.value=link(token);text.setAttribute('aria-label','Approval link');text.hidden=true;
+ const open=btn(demo?'Try customer view':'Open customer view',()=>location.hash='review='+token);
+ a.append(open);
+ if(!demo){a.append(btn('Copy link',async()=>{try{await navigator.clipboard.writeText(link(token));status.textContent='Link copied.'}catch{text.hidden=false;text.focus();text.select();status.textContent='Copy the selected link.'}}));
+ if(navigator.share)a.append(btn('Share link',async()=>{try{await navigator.share({title:'Extra work approval',url:link(token)})}catch(err){if(err.name!=='AbortError'){text.hidden=false;text.select();status.textContent='Copy the selected link.'}}}));}
+ box.append(a,text,status);return box
+}
+function renderProof(parent,r){parent.append(e('div',r.job,'eyebrow'),e('h3',r.site),e('p',r.work,'proof'),e('div',cad(r.cents)+' CAD','amount'));
+ if(r.photo){const img=e('img',undefined,'photo');img.src=r.photo;img.alt='Photo attached to this extra work';parent.append(img)}
+}
+async function review(token){
+ const r=await api('/review/'+token);root.className='compact';root.replaceChildren();
+ if(demo)root.append(demoNotice());
+ const card=block('Review extra work');renderProof(card,r);
+ if(r.status==='pending'){
+  card.append(e('p','Review the scope and total. Enter your name to record your decision.'));
+  const f=e('form'), sign=field(f,'Full name','signer',{required:true,max:100});sign.autocomplete='name';
+  let decision='approved';
+  const msg=formMessage(f), actions=e('div',undefined,'actions'), approve=btn('Approve extra',null,true),decline=btn('Decline');
+  approve.type=decline.type='submit';approve.value='approved';decline.value='declined';
+  actions.append(approve,decline);f.append(actions);card.append(f);
+  f.onsubmit=async ev=>{ev.preventDefault();if(approve.disabled)return; msg.textContent='';decision=ev.submitter?.value||'approved';approve.disabled=decline.disabled=true;
+   try{if(!sign.value.trim())throw Error('Enter your full name.');await api('/review/'+token,{signer:sign.value.trim(),decision});await review(token)}
+   catch(err){msg.textContent=err.message}finally{approve.disabled=decline.disabled=false}
+  };
+ }else{
+  const decision=r.status==='declined'?'Declined':'Approved';const receipt=e('p',decision+' by '+r.signer+' · '+date(r.decided),'notice');receipt.setAttribute('role','status');card.append(receipt);
+ }
+ if(demo)card.append(btn('Back to shop',()=>{tab='office';location.hash=''}));root.append(card);
+}
+function csv(entries){
+ const cell=v=>{let s=String(v??'');if(/^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ const lines=[['Job','Customer / site','Extra work','CAD total','Status','Signed by','Decision (UTC)','Invoice reference','Invoiced (UTC)'],...entries.map(r=>[r.job,r.site,r.work,(r.cents/100).toFixed(2),r.status,r.signer,r.decided,r.invoice,r.invoiced])];
+ const a=e('a'),url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(line=>line.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='ExtraWork Proof - approved extras.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+async function office(onlyReady=false){const entries=await api('/extras'), ready=entries.filter(r=>r.status==='approved'), complete=entries.filter(r=>r.status==='invoiced'), pending=entries.filter(r=>r.status==='pending');
+ const sums=e('div',undefined,'summary');
+ for(const [label,v] of [['Ready to invoice',cad(ready.reduce((s,r)=>s+r.cents,0))],['Awaiting decision',pending.length],['Marked invoiced',complete.length]]){const m=e('div',undefined,'metric');m.append(e('strong',v),e('small',label));sums.append(m)}
+ root.append(sums);
+ const bar=e('div',undefined,'bar');bar.append(btn(onlyReady?'Show all requests':'Show ready only',()=>dashboard('office',!onlyReady)),btn('Refresh',()=>dashboard('office',onlyReady)));
+ const exportBtn=btn('Export ready CSV',()=>csv(ready),true);exportBtn.disabled=!ready.length;bar.append(exportBtn);root.append(bar);
+ const shown=onlyReady?ready:entries;if(!shown.length)root.append(e('p',onlyReady?'No extras are ready to invoice.':'No extras yet. Start with Record extra.','notice'));
+ for(const r of shown){
+  const c=block(),head=e('div',undefined,'entry-top');head.append(e('h3',r.job),e('span',r.status,'badge '+r.status));c.append(head,e('p',r.site,'muted'),e('p',r.work,'proof'),e('div',cad(r.cents)+' CAD','amount'));
+  if(r.signer)c.append(e('p','Decision by '+r.signer+' · '+date(r.decided),'muted'));
+  if(r.invoice)c.append(e('p','Invoice '+r.invoice+' · '+date(r.invoiced),'notice'));
+  c.append(share(r.token));
+  if(r.status==='approved'){
+   const f=e('form',undefined,'invoiceform'),ref=field(f,'Invoice reference','invoice-'+r.id,{max:100,required:true,placeholder:'INV-123'});
+   submit(f,'Mark invoiced',async()=>{if(!ref.value.trim())throw Error('Enter an invoice reference.');await api('/extras/'+r.id+'/invoice',{invoice:ref.value.trim()});await dashboard('office',onlyReady)});c.append(f)
+  }
+  root.append(c)
+ }
+}
+async function dashboard(t=tab,onlyReady=false){
+ tab=t;shell('Get paid for the extras.','Record work outside the quote, get a named customer decision, and hand approved work to the office.');
+ const bar=e('div',undefined,'bar'), nav=e('div',undefined,'actions');
+ for(const [value,label] of [['new','Record extra'],['office','Office queue']]){const b=btn(label,()=>dashboard(value).catch(error));b.setAttribute('aria-pressed',String(t===value));nav.append(b)}
+ bar.append(nav);if(!demo)bar.append(btn('Sign out',async()=>{try{await api('/logout',{});await route()}catch(err){error(err)}}));
+ root.append(bar);if(t==='new')root.append(newForm());else await office(onlyReady)
+}
+function error(err){root.className='compact';root.replaceChildren();const c=block('Couldn’t open this view');c.append(e('p',err.message,'error'),btn('Try again',()=>route()));if(demo&&location.hash)c.append(btn('Back to shop',()=>location.hash=''));root.append(c)}
+async function route(){try{document.querySelector('#mode').textContent=demo?'BROWSER DEMO':'WORK ORDER APPROVALS';
+ const token=new URLSearchParams(location.hash.slice(1)).get('review');if(token){await review(token);return}
+ const session=await api('/session');if(session.signedIn)await dashboard();else signIn();
+ }catch(err){error(err)}}
+window.addEventListener('hashchange',route);route();
+</script></body></html>
