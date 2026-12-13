@@ -754,5 +754,65 @@ globalThis.PITCH_IDEAS = [
   "Run five applications under one current program; measure files complete on the first office review and test $15 CAD per completed packet.",
   "",
   "2026-12-06"
+ ],
+ [
+  "Work & handoffs",
+  "BeforeCover",
+  "Foremen at small plumbing and mechanical contractors",
+  "Use a phone checklist to capture labelled photos of rough-in work before walls close and export a room-by-room record for the office.",
+  "Per project",
+  "Use it on two active jobs; time how long the office takes to find a requested photo versus its usual text threads and ask for $19 CAD on the next job.",
+  "",
+  "2026-12-13"
+ ],
+ [
+  "Small sellers",
+  "CoreCredit",
+  "Parts managers at independent truck repair shops",
+  "Track refundable core charges from the invoice through return and supplier credit, with one weekly list of outstanding dollars.",
+  "Subscription",
+  "Audit twenty recent core charges at one shop, reconcile the credits against supplier statements and ask the manager to pay $39 CAD per month if the pilot recovers more than that.",
+  "",
+  "2026-12-13"
+ ],
+ [
+  "Neighbourhood & home",
+  "FinishMatch",
+  "Warranty coordinators at small home builders",
+  "Give each home a handover sheet with paint codes, tile names and where spare materials are stored, so the office can answer matching requests from one record.",
+  "Per property",
+  "Create sheets for five real closings, have the warranty desk answer three recent finish questions with them and ask the builder to pay $15 CAD per home on the next block.",
+  "",
+  "2026-12-13"
+ ],
+ [
+  "Events & markets",
+  "CoatClaim",
+  "Venue managers at small wedding and banquet halls",
+  "Pair numbered coat tags with a simple exception log that lets the exit supervisor look up misplaced tags and record how a claim was resolved.",
+  "Per event",
+  "Try it at a winter event with at least fifty coats; time how long staff take to resolve missing-tag claims and ask the manager to pay $15 CAD for the next event.",
+  "",
+  "2026-12-13"
+ ],
+ [
+  "Creators & freelancers",
+  "ProofOfRun",
+  "Independent mural painters doing repeat work for retailers",
+  "Turn the approved design, wall measurements and dated completion photos into one client handover file with care instructions and the paint colours used.",
+  "Per project",
+  "Build a packet for three paid murals and ask each buyer whether it prevents a follow-up call; test a $12 CAD charge per branded export with one studio.",
+  "",
+  "2026-12-13"
+ ],
+ [
+  "Activities & classes",
+  "BadgeBook",
+  "Program directors at independent swim schools",
+  "Let instructors tick off skills from the pool deck and give the front desk a list of students ready for the next level before registration opens.",
+  "Per location",
+  "Try it in two classes during one session; compare the number of placement corrections with the previous session and ask the director to pay $29 CAD per month.",
+  "",
+  "2026-12-13"
  ]
 ];
