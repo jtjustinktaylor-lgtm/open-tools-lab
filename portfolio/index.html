@@ -3,17 +3,31 @@
 *{box-sizing:border-box}body{margin:auto;max-width:1300px;padding:20px 4vw 60px;background:#121418;color:#f7f6ee;font:16px/1.4 system-ui}nav,header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{border-bottom:1px solid #424346;padding-bottom:16px}b,small,output{font: bold 13px monospace;letter-spacing:.04em}b,output{color:#c4fa61}a{color:inherit}h1{font:900 clamp(42px,7vw,96px)/1 Arial;letter-spacing:-.065em;margin:26px 0}input,button{font:inherit;border:1px solid #55585e;border-radius:40px;padding:10px 16px;color:white;background:#202328}input{width:30%}button{cursor:pointer;font-size:14px}button[aria-pressed=true]{background:#c4fa61;color:#111}aside{display:flex;gap:6px;flex-wrap:wrap}footer{margin:20px 0 12px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px}main a{position:relative;overflow:hidden;background:var(--c);color:#11151a;border-radius:18px;padding:20px;text-decoration:none;transition:transform .2s}main a:hover{transform:translateY(-4px)}svg{position:absolute;right:-14px;top:-12px;width:124px;opacity:.8}h2{margin:55px 0 5px;font-size:27px;letter-spacing:-.045em;line-height:1.1}p{margin:0 0 24px}strong{font-size:14px}main a{display:flex;flex-direction:column}strong{margin-top:auto}main a[hidden]{display:none}@media(max-width:700px){header{display:block}input{width:100%;margin-bottom:14px}h1{margin:18px 0}button{padding:8px 12px}h2{margin-top:38px}svg{width:100px}nav{font-size:14px}}@media(prefers-reduced-motion:reduce){main a{transition:none}}
 </style>
 <nav><b>✳ JUSTIN TAYLOR</b><a href="../square/">The Square</a><a href="https://github.com/jtjustinktaylor-lgtm">GitHub ↗</a></nav>
-<header><h1>Project index.</h1><input type=search aria-label="Search projects" placeholder="Search projects and tools"></header><aside></aside><footer><output aria-live=polite></output><a href="../">Try all four demos ↗</a></footer><main></main>
+<header><h1>What we build.</h1><input type=search aria-label="Search projects" placeholder="Search projects and tools"></header><p>Tools for the jobsite, experiments with AI and games for after hours.</p><aside></aside><footer><output aria-live=polite></output><a href="../">Open Tools Lab ↗</a></footer><main></main>
 <script>
-const rows=`Trades|FieldBase|fieldbase|Quote a job, track costs and invoice the customer.
+const rows=`Agents|AgentSquare|../square/|Explore four projects and make a profile saved on your device.
+Trades|BidPlain|../bidplain.html|Compare renovation quotes side by side.
+Play|After Hours Arcade|../arcade/|Pick a game from the arcade floor or card room.
+Tools|The Pitch List|../pitchboard/|Shortlist business ideas by customer, price and first test.
+Trades|ExtraWork Proof|../extrawork-proof/|Document changes to a job before the work starts.
+Community|BenchCall|../launchpad/v2/?demo=1|Fill an open spot on a team roster.
+Community|DropDesk|../launchpad/v2/?demo=1|Try managing a limited pickup sale.
+Community|ClaimTag|../launchpad/v2/?demo=1|Explore a QR lost-and-found tag.
+Tools|PlanWatch|../studio/?product=plan|Calculate the yearly cost of a software price change.
+Tools|GuestPack|../studio/?product=guest|Prepare a podcast guest brief.
+Tools|Return Clock|../studio/?product=returns|Track the deadline for a return.
+Play|Overdrive|../arcade/#racer|Take on curved roads and chain near misses.
+Play|Tang Trailbook|../arcade/#tang|Explore collection challenges with Lonny and Juca.
+Play|Fieldwork & Play|../justin/#play|Play a quick round of pinball.
+Trades|FieldBase|fieldbase|Quote a job, track costs and invoice the customer.
 Demos|ScopeNote|#scope|Turn extra work into a priced approval request.
 Music|Songwriting Composer|songwriting-composer|Sketch beats, play chords and write lyrics.
 Agents|Machine Genome|machine-genome|Trace the origins of models, agents and datasets.
-Community|LastSlot|field-kit-live|Fill a last-minute cancellation.
+Community|LastSlot|../field-kit/#demo=slot|Fill a last-minute cancellation.
 Demos|Upstream Ledger|#upstream|Read a sample Paxeer and Sidiora release brief.
 Trades|FlowJob|flowjob-app|Manage a plumbing business from a phone.
-Community|BorrowBoard|field-kit-live|Coordinate loans of shared equipment.
-Community|RainPlan|field-kit-live|Manage weather changes for group events.
+Community|BorrowBoard|../field-kit/#demo=borrow|Coordinate loans of shared equipment.
+Community|RainPlan|../field-kit/#demo=rain|Manage weather changes for group events.
 Demos|TradeStack|#trade|Explore a sample software release watch.
 Demos|MeterCheck|#meter|Simulate a paid API request.
 Agents|Paxeer Agent SDK|paxeer-agent-sdk|Build agents in TypeScript.
@@ -37,6 +51,6 @@ Tools|Voice Commander|voice-commander|Explore the voice command project.
 Tools|War Room|war-room|Browse the War Room repository.
 Agents|Workbox|workbox|A sandbox for agent interactions and tools.`.split('\n').map(s=>s.split('|'))
 const q=document.querySelector('input'),main=document.querySelector('main'),colors=['#c4fa61','#ff9566','#bfaaff','#89dbff','#ffcae6','#f4efd9'];let cat='All';
-function draw(){let n=0;main.replaceChildren();rows.forEach(([c,t,u,d],i)=>{if((cat!='All'&&c!=cat)||!([c,t,u,d].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())))return;n++;let a=document.createElement('a');a.href=u.startsWith('#')?'../'+u:'https://github.com/jtjustinktaylor-lgtm/'+u;a.style.setProperty('--c',colors[i%6]);a.innerHTML='<small>'+String(i+1).padStart(2,'0')+' / '+c.toUpperCase()+'</small><svg aria-hidden="true" viewBox="-60 -60 120 120">'+Array.from({length:12},(_,j)=>'<rect x="5" y="-7" width="49" height="14" rx="'+(i%3)*3+'" transform="rotate('+(j*30+i*9)+') translate(0 '+(i%5)*5+')" />').join('')+'</svg><h2>'+t+'</h2><p>'+d+'</p><strong>'+(u.startsWith('#')?'Try demo':u=='field-kit-live'?'Field Kit source':'View repository')+' ↗</strong>';main.append(a)});document.querySelector('output').textContent=n?n+' of '+rows.length+' projects':'No matches. Clear search.'}
+function draw(){let n=0;main.replaceChildren();rows.forEach(([c,t,u,d],i)=>{if((cat!='All'&&c!=cat)||!([c,t,u,d].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())))return;n++;let a=document.createElement('a');a.href=u.startsWith('../')?u:u.startsWith('#')?'../'+u:'https://github.com/jtjustinktaylor-lgtm/'+u;a.style.setProperty('--c',colors[i%6]);a.innerHTML='<small>'+String(i+1).padStart(2,'0')+' / '+c.toUpperCase()+'</small><svg aria-hidden="true" viewBox="-60 -60 120 120">'+Array.from({length:12},(_,j)=>'<rect x="5" y="-7" width="49" height="14" rx="'+(i%3)*3+'" transform="rotate('+(j*30+i*9)+') translate(0 '+(i%5)*5+')" />').join('')+'</svg><h2>'+t+'</h2><p>'+d+'</p><strong>'+(u.startsWith('#')?'Try demo':u.startsWith('../')?(c=='Play'?'Play':u.includes('launchpad')?'Open Launchpad demos':u.includes('field-kit')?'Try demo':'Open project'):'View repository')+' ↗</strong>';main.append(a)});document.querySelector('output').textContent=n?n+' of '+rows.length+' projects':'No matches. Clear search.'}
 for(let c of new Set(['All',...rows.map(r=>r[0])])){let b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',c==cat);b.onclick=()=>{cat=c;document.querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e==b));draw()};document.querySelector('aside').append(b)}q.oninput=draw;draw()
 </script></html>
