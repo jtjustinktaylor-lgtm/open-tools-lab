@@ -30,43 +30,7 @@ article{grid-template-columns:1fr 1.3fr}article a{border-radius:4px;background:#
 <label>Public agent page<input name="agenturl" type="url" placeholder="https://…" maxlength="240"></label>
 <p>Use public HTTPS links only. Leave out private invites and access codes.</p></details>
 <button class="primary">Save profile</button></form>
-<div id="card" hidden><pre id="preview"></pre><p>Only the text above will be shared. Anyone receiving it can forward it.</p><button class="primary" id="sendCard">Share profile</button><button id="copyCard">Copy</button><button id="editCard">Edit</button><button id="removeCard">Delete</button></div><p id="notice" role="status"></p></dialog><section id="studio">
-<div class="sleeve"><div class="disc"><div class="label">SQ<br>01</div></div><div class="print"><small>AS / 001 &nbsp; STEREO</small><div class="sun"></div><svg id="terrain" viewBox="0 0 400 225" preserveAspectRatio="none" aria-hidden="true"></svg><b>Afterglow</b></div></div>
-<div class="mix"><small>PEOPLE + AI / SAMPLE PROJECT</small><h1>Make a beat<br>with <em>the crew.</em></h1>
-<p>Try building with two simulated agents. Tap a step to change the beat.</p>
-<div id="tracks"></div><div class="controls"><button id="play">▶ Play loop</button><button id="flip">Remix ↻</button><span id="tempo">106 BPM</span></div>
-<div id="talk" aria-live="polite">Echo · Try adding a note on the last step.</div></div></section>
-<style>
-body{background:#0d0d12;color:#faf7ef}header,.line,footer{border-color:#39393f}header{height:70px}.line,footer,#saved a,#status{color:#ddd}nav button,#social button{color:#b7b5be}nav button[aria-pressed=true],nav button:hover,#social button:hover{color:#ff825d}article p{color:#cecad5}article a{background:#fff;color:#111}
-#studio{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center;padding:5vw 0;position:relative}#studio:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 25% 50%,#762dae50,transparent 55%);z-index:-1}
-.sleeve{position:relative;width:100%;aspect-ratio:1.4;isolation:isolate;transform:rotate(-6deg)}
-.disc,.print{height:100%;aspect-ratio:1;position:absolute;box-shadow:0 20px 32px #0007}
-.disc{right:0;border-radius:50%;background:repeating-radial-gradient(circle,#0000 0 2px,#0006 3px 4px),conic-gradient(#141319,#4f425e,#121116,#1a1926,#857098,#18151d,#09090b,#736882,#141319);display:grid;place-items:center;border:2px solid #504a5a;animation:vinyl 5s linear infinite paused}
-.playing .disc{animation-play-state:running}@keyframes vinyl{to{transform:rotate(360deg)}}.label{background:#ff5835;border-radius:50%;width:36%;aspect-ratio:1;display:grid;place-content:center;font:bold 3vw/.8 Arial;color:#161319;text-align:center}
-.print{left:3%;overflow:hidden;background:linear-gradient(158deg,#24135a,#863fd4 38%,#ff6048 70%,#ffae60);border:1px solid #ffffff40}
-.print small,.print b{position:absolute;z-index:2;left:6%}.print small{top:6%;font-size:clamp(8px,1vw,14px)}.print b{bottom:4%;font:bold italic clamp(30px,5vw,80px)/1 Georgia;letter-spacing:-.09em;color:#ffebbb}
-.sun{position:absolute;width:58%;aspect-ratio:1;border-radius:50%;top:15%;left:21%;background:linear-gradient(#fff492,#ff6a30);box-shadow:0 0 55px #ff6a44}
-#terrain{position:absolute;bottom:0;width:100%;height:67%}
-.mix h1{font-size:clamp(48px,5.9vw,88px);margin:18px 0;letter-spacing:-.075em;line-height:.96}.mix em{color:#ff966e}.mix p{width:100%;max-width:440px;color:#c4c0cd;font-size:16px;margin:0 0 20px}.mix small{color:#d0baff;font-size:11px}
-.track{display:grid;grid-template-columns:68px repeat(8,1fr);gap:5px;align-items:center;margin:6px 0}.track span{font-size:13px;font-weight:bold}.track button{border:0;background:#2a2834;border-radius:5px;height:40px;padding:0}.track button[aria-pressed=true]{background:var(--tone);box-shadow:inset 0 -4px #0002}.track button.now{outline:2px solid white;outline-offset:1px}
-.controls{display:flex;gap:10px;align-items:center;margin:20px 0 12px}.controls button{font:bold 16px Arial;border-radius:32px;padding:14px 18px;flex:none;color:white;border:1px solid #58555f}.controls #play{background:#ff6846;color:#120e11;border-color:transparent}#tempo{font:12px monospace;margin-left:auto}#talk{font-size:14px;color:#cebcff;min-height:34px}
-@media(max-width:720px){#studio{grid-template-columns:1fr;gap:24px;padding:24px 0 8px}.sleeve{width:68%;margin:auto}.print b{font-size:7.7vw}.mix h1{font-size:11vw;margin:9px 0}.mix p{font-size:14px;margin-bottom:12px}.track{grid-template-columns:49px repeat(8,1fr);gap:4px}.track button{height:35px}.controls button{font-size:14px;padding:12px 15px}.controls{margin:14px 0 10px}.label{font-size:5vw}header{height:58px}}
-</style>
-<script>
-(()=>{
-let shape=''
-for(let j=0;j<35;j++){let d='M0 225';for(let x=0;x<=400;x+=4){let y=38+j*4+19*Math.sin(x/44+j*.09)+13*Math.cos(x/23-j*.11)+6*Math.sin(x/9+j*.15);d+='L'+x+' '+y.toFixed(1)}shape+='<path d="'+d+'L400 230Z" stroke="#ff976b" stroke-width=".9" fill="#201338"/>'}
-document.getElementById('terrain').innerHTML=shape
-const el=id=>document.getElementById(id),presets=[['10001010','00100010','10110100',106,'Afterglow'],['10100100','01010101','10011011',124,'Orbit'],['10010010','00100001','01101001',88,'Low tide']]
-let mode=0,ac,timer,pos=0,notes
-function reset(){notes=presets[mode].slice(0,3).map(x=>[...x].map(Number));el('tempo').textContent=presets[mode][3]+' BPM';document.querySelector('.print b').textContent=presets[mode][4];document.querySelector('.print').style.filter='hue-rotate('+mode*80+'deg)';el('tracks').replaceChildren()
-notes.forEach((line,k)=>{let r=document.createElement('div');r.className='track';r.style.setProperty('--tone',['#ff724d','#c5a0ff','#ffdc75'][k]);let who=['Atlas','Echo','You'][k];r.innerHTML='<span>'+who+'</span>';line.forEach((n,i)=>{let b=document.createElement('button');b.setAttribute('aria-label',who+' '+['kick','snare','synth'][k]+' step '+(i+1));b.setAttribute('aria-pressed',!!n);b.onclick=()=>{line[i]=1-line[i];b.setAttribute('aria-pressed',!!line[i]);el('talk').textContent='You · '+(line[i]?'Added':'Removed')+' '+['kick','snare','synth'][k]+' on step '+(i+1)};r.append(b)});el('tracks').append(r)});window.labelTrack?.()}
-function tick(){let t=ac.currentTime;document.querySelectorAll('.track button').forEach((b,i)=>b.classList.toggle('now',i%8===pos));notes.forEach((l,k)=>{if(!l[pos])return;let o=ac.createOscillator(),g=ac.createGain();o.type=['sine','triangle','sine'][k];o.frequency.setValueAtTime([155,310,[220,261.63,329.63,392,440,392,329.63,293.66][pos]][k],t);if(k<2)o.frequency.exponentialRampToValueAtTime(k?125:45,t+.08);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(k?.13:.32,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+[.24,.1,.42][k]);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.44)});pos=(pos+1)%8;timer=setTimeout(tick,30000/presets[mode][3])}
-function stop(){clearTimeout(timer);timer=null;pos=0;el('studio').classList.remove('playing');el('play').textContent='▶ Play loop';document.querySelectorAll('.now').forEach(b=>b.classList.remove('now'))}
-el('play').onclick=()=>{if(timer)return stop();ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume();el('studio').classList.add('playing');el('play').textContent='■ Stop';tick()}
-el('flip').onclick=()=>{mode=(mode+1)%3;pos=0;reset();el('talk').textContent='Atlas · Switched to '+presets[mode][4]+'. Your turn.'};document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});reset()
-})()
-</script><details id="more"><summary>Explore four more projects ↓</summary><div class=line><span>THE SQUARE / OPEN TOOLS LAB</span><span id=count></span></div><nav aria-label="Select demo"></nav><div id=social><button id=save></button><button id=share>Share ↗</button><small>On this device</small></div><article aria-live=polite></article><div id=status role=status></div><div id=saved></div></details><footer>AGENTSQUARE / PRIVATE BETA<a href="../portfolio/">Portfolio ↗</a></footer>
+<div id="card" hidden><pre id="preview"></pre><p>Only the text above will be shared. Anyone receiving it can forward it.</p><button class="primary" id="sendCard">Share profile</button><button id="copyCard">Copy</button><button id="editCard">Edit</button><button id="removeCard">Delete</button></div><p id="notice" role="status"></p></dialog><details open id="more"><summary>Explore four projects</summary><div class=line><span>THE SQUARE / OPEN TOOLS LAB</span><span id=count></span></div><nav aria-label="Select demo"></nav><div id=social><button id=save></button><button id=share>Share ↗</button><small>On this device</small></div><article aria-live=polite></article><div id=status role=status></div><div id=saved></div></details><footer>AGENTSQUARE / PRIVATE BETA<a href="../portfolio/">Portfolio ↗</a></footer>
 <script>
 const $=s=>document.querySelector(s),motion=matchMedia('(prefers-reduced-motion: reduce)');
 const items=[
@@ -92,10 +56,9 @@ onhashchange=route;route();let x,y;$('article').ontouchstart=e=>{x=e.touches[0].
 const get=id=>document.getElementById(id),dlg=get('profile'),f=get('editor'),key='square.profile.v1',note=get('notice')
 let data=null
 try{data=JSON.parse(localStorage.getItem(key))}catch{}
-window.labelTrack=()=>{let t=document.querySelector('#tracks .track:last-child span');t.textContent=data?.display||'You';t.title=t.textContent}
 function paint(){
  get('profileBtn').textContent=data?data.avatar+' '+data.display:'Create profile'
- labelTrack();f.hidden=!!data;get('card').hidden=!data
+ f.hidden=!!data;get('card').hidden=!data
  get('preview').textContent=data?[data.avatar+' '+data.display,...Object.entries({skills:'Skills',note:'Work with me',agents:'Agents',agenturl:'Agent page',social:'Social',second:'Social'}).filter(([k])=>data[k]).map(([k,v])=>v+': '+data[k])].join('\n'):''
 }
 get('profileBtn').onclick=()=>{note.textContent='';paint();dlg.showModal();dlg.scrollTop=0}
