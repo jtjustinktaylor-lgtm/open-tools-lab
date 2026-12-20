@@ -814,5 +814,65 @@ globalThis.PITCH_IDEAS = [
   "Try it in two classes during one session; compare the number of placement corrections with the previous session and ask the director to pay $29 CAD per month.",
   "",
   "2026-12-13"
+ ],
+ [
+  "Work & handoffs",
+  "VanRestock",
+  "Plumbing shop owners",
+  "Turn parts used on each job into a consolidated morning pick list by van, rounded to supplier pack sizes.",
+  "Per shop",
+  "Trial on three vans for five days. Count avoided supply runs and offer a $29 CAD monthly plan if it saves two trips.",
+  "",
+  "2026-12-20"
+ ],
+ [
+  "Small sellers",
+  "BundleBuilder",
+  "Market soap makers",
+  "Combine scents into gift packs and show how many complete packs current stock allows plus gross profit at each price.",
+  "Per seller",
+  "Use three stalls' inventories before a market. Ask for $9 CAD for the next worksheet if actual stock matches.",
+  "",
+  "2026-12-20"
+ ],
+ [
+  "Events & markets",
+  "BannerFit",
+  "Festival sign coordinators",
+  "Match sponsor artwork dimensions to available frame sizes and flag cropping before sending a print order.",
+  "Per event",
+  "Check 20 files against a printer's proof list. Ask for $35 CAD for the next event if all size errors are caught.",
+  "",
+  "2026-12-20"
+ ],
+ [
+  "Hospitality & travel",
+  "BreakEven Bus",
+  "Independent day trip operators",
+  "Turn coach hire, ticket fees and per-passenger costs into a minimum seat count before the cancellation deadline.",
+  "Per trip",
+  "Replay five past trips against actual costs. Ask two operators for $12 CAD each to plan a new departure.",
+  "",
+  "2026-12-20"
+ ],
+ [
+  "Activities & classes",
+  "KilnSplit",
+  "Community pottery studios",
+  "Allocate a firing bill across potters by shelf space used and generate individual charge slips.",
+  "Per studio",
+  "Compare three firings with the studio ledger. Offer $15 CAD monthly if totals reconcile and staff save 15 minutes per load.",
+  "",
+  "2026-12-20"
+ ],
+ [
+  "Creators & freelancers",
+  "CaptionFit",
+  "Freelance video editors",
+  "Check subtitle files for overlaps, unreadably fast lines and captions that run past the video end. Export a timestamped fix list.",
+  "Per project",
+  "Run ten clips with seeded faults past two editors. Ask $5 CAD per project if every overlap is caught and review time falls.",
+  "",
+  "2026-12-20"
  ]
 ];
