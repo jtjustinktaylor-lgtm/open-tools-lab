@@ -874,5 +874,65 @@ globalThis.PITCH_IDEAS = [
   "Run ten clips with seeded faults past two editors. Ask $5 CAD per project if every overlap is caught and review time falls.",
   "",
   "2026-12-20"
+ ],
+ [
+  "Work & handoffs",
+  "RentStop",
+  "Small excavation contractors",
+  "Match equipment pickup confirmations to rental invoices and draft a dispute for extra billed days.",
+  "Per invoice batch",
+  "Review 20 closed rentals with two foremen. Ask $25 CAD for the next batch if a supplier confirms a credit.",
+  "",
+  "2026-12-27"
+ ],
+ [
+  "Small sellers",
+  "BatchMargin",
+  "Farmers market bakers",
+  "Convert ingredient pack prices, actual yield and unsold stock into profit per batch after stall fees.",
+  "Per bakery",
+  "Reconcile one market day with three bakers and ask $9 CAD monthly if the result changes their next bake list.",
+  "",
+  "2026-12-27"
+ ],
+ [
+  "Events & markets",
+  "QuietBid",
+  "School fundraising chairs",
+  "Turn silent auction bid sheets into a ranked winner list, tied bid exceptions and pickup slips.",
+  "Per auction",
+  "Replay 30 lots against last year's results. Offer the next event for $29 CAD if all winners match and checkout saves 20 minutes.",
+  "",
+  "2026-12-27"
+ ],
+ [
+  "Gear & clubs",
+  "StringLog",
+  "Racquet club stringers",
+  "Print a racquet tag with string type, tension and date plus a QR link to repeat the same order.",
+  "Per shop",
+  "Tag 25 racquets at one shop. Ask $10 CAD monthly if five customers reuse their specs within eight weeks.",
+  "",
+  "2026-12-27"
+ ],
+ [
+  "Hospitality & travel",
+  "PourCost",
+  "Independent bar managers",
+  "Compare keg volume with recorded pours and comps to flag unexplained litres and their cost.",
+  "Per location",
+  "Track three full kegs with a manager and check discrepancies manually. Ask $15 CAD monthly if confirmed losses exceed $45.",
+  "",
+  "2026-12-27"
+ ],
+ [
+  "Creators & freelancers",
+  "CropCue",
+  "Wedding photographers",
+  "Overlay print sizes on proof images and flag faces or details the photographer marked outside the safe crop.",
+  "Per gallery",
+  "Check 40 images against lab previews with two photographers. Ask $5 CAD for the next gallery if every marked cutoff is caught.",
+  "",
+  "2026-12-27"
  ]
 ];
